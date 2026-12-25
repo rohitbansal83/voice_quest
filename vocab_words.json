@@ -1,0 +1,1479 @@
+[
+ {
+  "serial": 1,
+  "word": "otherwise",
+  "definition": "If not; or else. It tells what will happen if something is not done. It can also mean in a different way.",
+  "example": "Please finish your homework now; otherwise, you will not have time to play.",
+  "status": "Not started"
+ },
+ {
+  "serial": 2,
+  "word": "incident",
+  "definition": "An event or happening, often one that is unexpected or unpleasant.",
+  "example": "There was a small incident at school when two students bumped into each other in the hallway.",
+  "status": "Not started"
+ },
+ {
+  "serial": 3,
+  "word": "event",
+  "definition": "Something that happens, especially something important or planned.",
+  "example": "The school concert is an event that Sankalp is excited about.",
+  "status": "Not started"
+ },
+ {
+  "serial": 4,
+  "word": "Climate",
+  "definition": "The usual weather of a place over a long time.",
+  "example": "California has a warm, sunny climate.",
+  "status": "Not started"
+ },
+ {
+  "serial": 5,
+  "word": "Geography",
+  "definition": "The study of Earth, its land, water, and places.",
+  "example": "In geography, we learned about mountains and rivers.",
+  "status": "Not started"
+ },
+ {
+  "serial": 6,
+  "word": "Fertile",
+  "definition": "Soil that is good for growing plants.",
+  "example": "Farmers plant seeds in fertile soil.",
+  "status": "Not started"
+ },
+ {
+  "serial": 7,
+  "word": "Conservation",
+  "definition": "Protecting nature and using resources carefully.",
+  "example": "Conservation helps save water and forests.",
+  "status": "Not started"
+ },
+ {
+  "serial": 8,
+  "word": "Regulate",
+  "definition": "To control something with rules.",
+  "example": "Traffic lights regulate cars at the crossing.",
+  "status": "Not started"
+ },
+ {
+  "serial": 9,
+  "word": "Coast",
+  "definition": "The land next to the ocean or sea.",
+  "example": "We walked along the coast and watched the waves.",
+  "status": "Not started"
+ },
+ {
+  "serial": 10,
+  "word": "Erosion",
+  "definition": "When water, wind, or ice slowly wears away land.",
+  "example": "Erosion changed the shape of the river bank.",
+  "status": "Not started"
+ },
+ {
+  "serial": 11,
+  "word": "Transport",
+  "definition": "To move people or things from one place to another.",
+  "example": "Trucks transport food to grocery stores.",
+  "status": "Not started"
+ },
+ {
+  "serial": 12,
+  "word": "Port",
+  "definition": "A place where ships load and unload goods.",
+  "example": "The ship stopped at the port to unload boxes.",
+  "status": "Not started"
+ },
+ {
+  "serial": 13,
+  "word": "Import",
+  "definition": "To bring goods into a country from another country.",
+  "example": "The United States imports coffee from other countries.",
+  "status": "Not started"
+ },
+ {
+  "serial": 14,
+  "word": "Export",
+  "definition": "To send goods to another country to sell.",
+  "example": "Farmers export almonds to countries around the world.",
+  "status": "Not started"
+ },
+ {
+  "serial": 15,
+  "word": "Trade",
+  "definition": "Buying and selling goods or services.",
+  "example": "Trade between countries helps people get things they need.",
+  "status": "Not started"
+ },
+ {
+  "serial": 16,
+  "word": "Economy",
+  "definition": "The system of making, buying, and selling goods and services.",
+  "example": "A strong economy means many people have jobs.",
+  "status": "Not started"
+ },
+ {
+  "serial": 17,
+  "word": "Tourism",
+  "definition": "Traveling to places for fun and visiting sights.",
+  "example": "Tourism brings many visitors to San Francisco.",
+  "status": "Not started"
+ },
+ {
+  "serial": 18,
+  "word": "Marine",
+  "definition": "Related to the sea or ocean.",
+  "example": "Dolphins are marine animals.",
+  "status": "Not started"
+ },
+ {
+  "serial": 19,
+  "word": "Commerce",
+  "definition": "Buying and selling goods, especially in large amounts.",
+  "example": "Commerce is busy at the shopping center.",
+  "status": "Not started"
+ },
+ {
+  "serial": 20,
+  "word": "Harbor",
+  "definition": "A safe place where ships can stay near the shore.",
+  "example": "Boats rested in the harbor during the storm.",
+  "status": "Not started"
+ },
+ {
+  "serial": 21,
+  "word": "Agriculture",
+  "definition": "Farming and growing crops or raising animals.",
+  "example": "Agriculture provides food for many people.",
+  "status": "Not started"
+ },
+ {
+  "serial": 22,
+  "word": "Crops",
+  "definition": "Plants grown by farmers for food or other uses.",
+  "example": "Corn and wheat are important crops.",
+  "status": "Not started"
+ },
+ {
+  "serial": 23,
+  "word": "Irrigation",
+  "definition": "Bringing water to fields to help crops grow.",
+  "example": "Irrigation helps crops grow in dry places.",
+  "status": "Not started"
+ },
+ {
+  "serial": 24,
+  "word": "Harvesting",
+  "definition": "Gathering crops when they are ready.",
+  "example": "Farmers are harvesting apples in the orchard.",
+  "status": "Not started"
+ },
+ {
+  "serial": 25,
+  "word": "Resources",
+  "definition": "Things people use to meet their needs.",
+  "example": "Water, wood, and sunlight are resources.",
+  "status": "Not started"
+ },
+ {
+  "serial": 26,
+  "word": "Natural Resource",
+  "definition": "Something from nature that people use.",
+  "example": "Trees are a natural resource.",
+  "status": "Not started"
+ },
+ {
+  "serial": 27,
+  "word": "Human Resource",
+  "definition": "People and their skills that help do work.",
+  "example": "Teachers are an important human resource at school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 28,
+  "word": "Environment",
+  "definition": "The air, water, land, plants, and animals around us.",
+  "example": "We should keep our environment clean.",
+  "status": "Not started"
+ },
+ {
+  "serial": 29,
+  "word": "Landscape",
+  "definition": "The way land looks, including hills, fields, and trees.",
+  "example": "The green landscape looked beautiful in spring.",
+  "status": "Not started"
+ },
+ {
+  "serial": 30,
+  "word": "Features",
+  "definition": "Important parts or qualities of something.",
+  "example": "Mountains and rivers are features of California.",
+  "status": "Not started"
+ },
+ {
+  "serial": 31,
+  "word": "Oak",
+  "definition": "A strong tree that grows acorns.",
+  "example": "A big oak tree gave us shade at the park.",
+  "status": "Not started"
+ },
+ {
+  "serial": 32,
+  "word": "Delta",
+  "definition": "Land formed where a river drops soil as it meets a larger body of water.",
+  "example": "The river delta is good for farming.",
+  "status": "Not started"
+ },
+ {
+  "serial": 33,
+  "word": "Region",
+  "definition": "An area of land with similar features.",
+  "example": "The desert region is hot and dry.",
+  "status": "Not started"
+ },
+ {
+  "serial": 34,
+  "word": "Drought",
+  "definition": "A long time with very little or no rain.",
+  "example": "During a drought, plants need extra water.",
+  "status": "Not started"
+ },
+ {
+  "serial": 35,
+  "word": "Reservoir",
+  "definition": "A lake where water is stored for people to use.",
+  "example": "The reservoir supplies water to the city.",
+  "status": "Not started"
+ },
+ {
+  "serial": 36,
+  "word": "Sediment",
+  "definition": "Small pieces of rock, sand, or soil carried by water.",
+  "example": "Sediment settled at the bottom of the river.",
+  "status": "Not started"
+ },
+ {
+  "serial": 37,
+  "word": "Aqueduct",
+  "definition": "A channel or pipe that carries water from one place to another.",
+  "example": "The aqueduct brings water to farms and cities.",
+  "status": "Not started"
+ },
+ {
+  "serial": 38,
+  "word": "Arid",
+  "definition": "Very dry, with little rain.",
+  "example": "Cactus plants grow well in arid deserts.",
+  "status": "Not started"
+ },
+ {
+  "serial": 39,
+  "word": "Vast",
+  "definition": "Very large or wide.",
+  "example": "The vast ocean stretched as far as we could see.",
+  "status": "Not started"
+ },
+ {
+  "serial": 40,
+  "word": "Heartland",
+  "definition": "The central part of a country or region.",
+  "example": "Farms cover much of America's heartland.",
+  "status": "Not started"
+ },
+ {
+  "serial": 41,
+  "word": "Precipitation",
+  "definition": "Water that falls from clouds as rain, snow, sleet, or hail.",
+  "example": "Rain is a form of precipitation.",
+  "status": "Not started"
+ },
+ {
+  "serial": 42,
+  "word": "Mountain Range",
+  "definition": "A group or chain of mountains.",
+  "example": "The Sierra Nevada is a mountain range in California.",
+  "status": "Not started"
+ },
+ {
+  "serial": 43,
+  "word": "Recreation",
+  "definition": "Activities people do for fun and relaxation.",
+  "example": "Swimming and hiking are forms of recreation.",
+  "status": "Not started"
+ },
+ {
+  "serial": 44,
+  "word": "Glacier",
+  "definition": "A huge, slow-moving mass of ice.",
+  "example": "The glacier slowly moved down the mountain.",
+  "status": "Not started"
+ },
+ {
+  "serial": 45,
+  "word": "Watershed",
+  "definition": "Land where water drains into the same river or lake.",
+  "example": "Rain in our watershed flows into the bay.",
+  "status": "Not started"
+ },
+ {
+  "serial": 46,
+  "word": "Ecosystem",
+  "definition": "Living things and their environment working together.",
+  "example": "A pond ecosystem includes fish, plants, and insects.",
+  "status": "Not started"
+ },
+ {
+  "serial": 47,
+  "word": "Snowpack",
+  "definition": "Snow that piles up and stays on the ground or mountains.",
+  "example": "The snowpack melts in spring and fills rivers.",
+  "status": "Not started"
+ },
+ {
+  "serial": 48,
+  "word": "Accumulate",
+  "definition": "To gather or build up over time.",
+  "example": "Snow began to accumulate on the roof.",
+  "status": "Not started"
+ },
+ {
+  "serial": 49,
+  "word": "Granite",
+  "definition": "A hard rock often used for buildings and counters.",
+  "example": "The mountain is made of gray granite.",
+  "status": "Not started"
+ },
+ {
+  "serial": 50,
+  "word": "Elevate",
+  "definition": "To raise something up.",
+  "example": "Use the lever to elevate the box.",
+  "status": "Not started"
+ },
+ {
+  "serial": 51,
+  "word": "Summit",
+  "definition": "The top of a mountain.",
+  "example": "Climbers reached the summit of the mountain.",
+  "status": "Not started"
+ },
+ {
+  "serial": 52,
+  "word": "Base",
+  "definition": "The bottom part of something.",
+  "example": "We camped at the base of the mountain.",
+  "status": "Not started"
+ },
+ {
+  "serial": 53,
+  "word": "Canyon",
+  "definition": "A deep valley with steep sides, often cut by a river.",
+  "example": "The Grand Canyon is very deep and wide.",
+  "status": "Not started"
+ },
+ {
+  "serial": 54,
+  "word": "Invasion",
+  "definition": "When an army or group enters a place by force.",
+  "example": "The invasion forced people to leave their homes.",
+  "status": "Not started"
+ },
+ {
+  "serial": 55,
+  "word": "Habitat",
+  "definition": "The natural home of a plant or animal.",
+  "example": "A forest is the habitat of deer and birds.",
+  "status": "Not started"
+ },
+ {
+  "serial": 56,
+  "word": "Adapting",
+  "definition": "Changing to fit new conditions.",
+  "example": "The fish is adapting to warmer water.",
+  "status": "Not started"
+ },
+ {
+  "serial": 57,
+  "word": "Evaporation",
+  "definition": "When liquid water turns into vapor and rises into the air.",
+  "example": "Evaporation happens when puddles dry up in the sun.",
+  "status": "Not started"
+ },
+ {
+  "serial": 58,
+  "word": "Oasis",
+  "definition": "A place in a desert where water and plants are found.",
+  "example": "The travelers rested at an oasis with palm trees and water.",
+  "status": "Not started"
+ },
+ {
+  "serial": 59,
+  "word": "Freshwater",
+  "definition": "Water that is not salty, found in rivers, lakes, and streams.",
+  "example": "Fish in the lake live in freshwater.",
+  "status": "Not started"
+ },
+ {
+  "serial": 60,
+  "word": "Basin",
+  "definition": "A low area of land that collects water.",
+  "example": "Rainwater flows into the river basin.",
+  "status": "Not started"
+ },
+ {
+  "serial": 61,
+  "word": "Pollution",
+  "definition": "Harmful dirt or chemicals that make air, water, or land dirty.",
+  "example": "Pollution from factories can harm fish in the river.",
+  "status": "Not started"
+ },
+ {
+  "serial": 62,
+  "word": "Inland",
+  "definition": "Away from the coast, toward the middle of the land.",
+  "example": "They traveled inland, far from the ocean.",
+  "status": "Not started"
+ },
+ {
+  "serial": 63,
+  "word": "Industry",
+  "definition": "Businesses that make goods or provide services.",
+  "example": "The car industry builds many vehicles each year.",
+  "status": "Not started"
+ },
+ {
+  "serial": 64,
+  "word": "Infrastructure",
+  "definition": "The basic systems a place needs, like roads, bridges, and power lines.",
+  "example": "Good infrastructure helps people travel safely.",
+  "status": "Not started"
+ },
+ {
+  "serial": 65,
+  "word": "Population",
+  "definition": "The number of people living in a place.",
+  "example": "The population of the town is growing.",
+  "status": "Not started"
+ },
+ {
+  "serial": 66,
+  "word": "Urbanization",
+  "definition": "The growth of cities as more people move to live there.",
+  "example": "Urbanization has made the city much larger.",
+  "status": "Not started"
+ },
+ {
+  "serial": 67,
+  "word": "Corridor",
+  "definition": "A long, narrow path or passageway.",
+  "example": "We walked down the corridor to our classroom.",
+  "status": "Not started"
+ },
+ {
+  "serial": 68,
+  "word": "Jewel",
+  "definition": "A valuable stone used in jewelry, like a diamond or ruby.",
+  "example": "The crown had a bright red jewel on it.",
+  "status": "Not started"
+ },
+ {
+  "serial": 69,
+  "word": "Formed",
+  "definition": "Made or created.",
+  "example": "The children formed a circle for the game.",
+  "status": "Not started"
+ },
+ {
+  "serial": 70,
+  "word": "Remarkable",
+  "definition": "Very special or worthy of attention.",
+  "example": "She made a remarkable discovery in science class.",
+  "status": "Not started"
+ },
+ {
+  "serial": 71,
+  "word": "Scarce",
+  "definition": "Hard to find because there is very little of it.",
+  "example": "Water is scarce in the dry desert.",
+  "status": "Not started"
+ },
+ {
+  "serial": 72,
+  "word": "Empire",
+  "definition": "A large group of lands ruled by one leader.",
+  "example": "The Roman Empire ruled many countries long ago.",
+  "status": "Not started"
+ },
+ {
+  "serial": 73,
+  "word": "Affordable",
+  "definition": "Not too expensive; able to be paid for.",
+  "example": "We found an affordable bike at the store.",
+  "status": "Not started"
+ },
+ {
+  "serial": 74,
+  "word": "Budget",
+  "definition": "A plan for how to spend money.",
+  "example": "Mom made a budget for our family trip.",
+  "status": "Not started"
+ },
+ {
+  "serial": 75,
+  "word": "Allocated",
+  "definition": "Set aside or given for a special purpose.",
+  "example": "The teacher allocated ten minutes for reading.",
+  "status": "Not started"
+ },
+ {
+  "serial": 76,
+  "word": "Efficient",
+  "definition": "Working well without wasting time or energy.",
+  "example": "An efficient worker finishes the job quickly and correctly.",
+  "status": "Not started"
+ },
+ {
+  "serial": 77,
+  "word": "Tectonic Plates",
+  "definition": "Huge pieces of Earth's outer layer that move slowly.",
+  "example": "Earthquakes can happen when tectonic plates shift.",
+  "status": "Not started"
+ },
+ {
+  "serial": 78,
+  "word": "Crust",
+  "definition": "The hard outer layer of Earth.",
+  "example": "We live on Earth's crust.",
+  "status": "Not started"
+ },
+ {
+  "serial": 79,
+  "word": "Geo",
+  "definition": "A word part meaning Earth.",
+  "example": "The word geography starts with geo, meaning Earth.",
+  "status": "Not started"
+ },
+ {
+  "serial": 80,
+  "word": "Logy",
+  "definition": "A word part meaning the study of something.",
+  "example": "Biology means the study of living things.",
+  "status": "Not started"
+ },
+ {
+  "serial": 81,
+  "word": "Graph",
+  "definition": "A drawing that shows information with lines or bars.",
+  "example": "The graph shows how much rain fell each month.",
+  "status": "Not started"
+ },
+ {
+  "serial": 82,
+  "word": "Stewardship",
+  "definition": "Taking good care of something, like nature or resources.",
+  "example": "Planting trees is good stewardship of the land.",
+  "status": "Not started"
+ },
+ {
+  "serial": 83,
+  "word": "Recycling",
+  "definition": "Using old materials again to make new things.",
+  "example": "Recycling cans helps reduce waste.",
+  "status": "Not started"
+ },
+ {
+  "serial": 84,
+  "word": "Renewable Resource",
+  "definition": "A resource that can be replaced naturally, like sunlight or wind.",
+  "example": "Solar power is a renewable resource.",
+  "status": "Not started"
+ },
+ {
+  "serial": 85,
+  "word": "Sustain",
+  "definition": "To keep something going or support it.",
+  "example": "Plants need water to sustain life.",
+  "status": "Not started"
+ },
+ {
+  "serial": 86,
+  "word": "Neglect",
+  "definition": "To fail to take care of something.",
+  "example": "If you neglect your plant, it may die.",
+  "status": "Not started"
+ },
+ {
+  "serial": 87,
+  "word": "Litter",
+  "definition": "Trash left lying on the ground.",
+  "example": "Please pick up litter to keep the park clean.",
+  "status": "Not started"
+ },
+ {
+  "serial": 88,
+  "word": "Timber",
+  "definition": "Wood used for building.",
+  "example": "Workers cut timber to build houses.",
+  "status": "Not started"
+ },
+ {
+  "serial": 89,
+  "word": "Endangered",
+  "definition": "In danger of disappearing forever.",
+  "example": "The giant panda was once endangered.",
+  "status": "Not started"
+ },
+ {
+  "serial": 90,
+  "word": "Crisp",
+  "definition": "Firm, dry, and crunchy, or fresh and cool.",
+  "example": "I ate a crisp apple for lunch.",
+  "status": "Not started"
+ },
+ {
+  "serial": 91,
+  "word": "Frail",
+  "definition": "Weak and easily broken or hurt.",
+  "example": "The frail old bridge needed repair.",
+  "status": "Not started"
+ },
+ {
+  "serial": 92,
+  "word": "Voyage",
+  "definition": "A long journey, especially by ship.",
+  "example": "The ship began its voyage across the ocean.",
+  "status": "Not started"
+ },
+ {
+  "serial": 93,
+  "word": "Diligent",
+  "definition": "Hardworking and careful.",
+  "example": "The diligent student finished all her homework.",
+  "status": "Not started"
+ },
+ {
+  "serial": 94,
+  "word": "Spy",
+  "definition": "A person who secretly watches others to get information.",
+  "example": "The spy hid and listened to the secret plan.",
+  "status": "Not started"
+ },
+ {
+  "serial": 95,
+  "word": "Strayed",
+  "definition": "Wandered away from the right path or place.",
+  "example": "The lost dog strayed far from home.",
+  "status": "Not started"
+ },
+ {
+  "serial": 96,
+  "word": "Blunted",
+  "definition": "Made less sharp.",
+  "example": "The knife was blunted and could not cut well.",
+  "status": "Not started"
+ },
+ {
+  "serial": 97,
+  "word": "Duvet",
+  "definition": "A soft, thick blanket filled with feathers or padding.",
+  "example": "She covered herself with a warm duvet.",
+  "status": "Not started"
+ },
+ {
+  "serial": 98,
+  "word": "Fond",
+  "definition": "Liking someone or something very much.",
+  "example": "Sankalp is fond of playing piano.",
+  "status": "Not started"
+ },
+ {
+  "serial": 99,
+  "word": "Reliable",
+  "definition": "Able to be trusted to do what is expected.",
+  "example": "A reliable friend keeps promises.",
+  "status": "Not started"
+ },
+ {
+  "serial": 100,
+  "word": "Civic",
+  "definition": "Related to a city or its citizens.",
+  "example": "Voting is an important civic duty.",
+  "status": "Not started"
+ },
+ {
+  "serial": 101,
+  "word": "System",
+  "definition": "A group of parts that work together.",
+  "example": "The school bus system helps students get to school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 102,
+  "word": "Organ",
+  "definition": "A part of the body that does a special job, like the heart.",
+  "example": "The heart is an organ that pumps blood.",
+  "status": "Not started"
+ },
+ {
+  "serial": 103,
+  "word": "Oxygen",
+  "definition": "A gas in the air that people and animals need to breathe.",
+  "example": "We breathe in oxygen from the air.",
+  "status": "Not started"
+ },
+ {
+  "serial": 104,
+  "word": "Respiration",
+  "definition": "The process of breathing in oxygen and breathing out carbon dioxide.",
+  "example": "Respiration helps your body get oxygen.",
+  "status": "Not started"
+ },
+ {
+  "serial": 105,
+  "word": "Compress",
+  "definition": "To press something together to make it smaller.",
+  "example": "He compressed the sponge in his hand.",
+  "status": "Not started"
+ },
+ {
+  "serial": 106,
+  "word": "Carbon Dioxide",
+  "definition": "A gas that people and animals breathe out.",
+  "example": "Plants take in carbon dioxide from the air.",
+  "status": "Not started"
+ },
+ {
+  "serial": 107,
+  "word": "Expand",
+  "definition": "To become larger or spread out.",
+  "example": "A balloon will expand when you blow air into it.",
+  "status": "Not started"
+ },
+ {
+  "serial": 108,
+  "word": "Vessel",
+  "definition": "A ship or boat, or a tube that carries blood.",
+  "example": "The large vessel sailed across the sea.",
+  "status": "Not started"
+ },
+ {
+  "serial": 109,
+  "word": "Command",
+  "definition": "An order to do something.",
+  "example": "The captain gave a command to the soldiers.",
+  "status": "Not started"
+ },
+ {
+  "serial": 110,
+  "word": "Bundle",
+  "definition": "A group of things tied or wrapped together.",
+  "example": "He carried a bundle of sticks.",
+  "status": "Not started"
+ },
+ {
+  "serial": 111,
+  "word": "Several",
+  "definition": "More than two, but not many.",
+  "example": "Several students raised their hands.",
+  "status": "Not started"
+ },
+ {
+  "serial": 112,
+  "word": "Shed",
+  "definition": "To lose or drop something, or a small building used for storage.",
+  "example": "The tree will shed its leaves in fall.",
+  "status": "Not started"
+ },
+ {
+  "serial": 113,
+  "word": "Fuse",
+  "definition": "To join together, or a safety device that stops electrical flow.",
+  "example": "Heat can fuse the two pieces of metal together.",
+  "status": "Not started"
+ },
+ {
+  "serial": 114,
+  "word": "Form",
+  "definition": "The shape of something, or to make something.",
+  "example": "Water can form ice when it freezes.",
+  "status": "Not started"
+ },
+ {
+  "serial": 115,
+  "word": "Male",
+  "definition": "A boy or man, or a male animal.",
+  "example": "The male lion has a large mane.",
+  "status": "Not started"
+ },
+ {
+  "serial": 116,
+  "word": "Female",
+  "definition": "A girl or woman, or a female animal.",
+  "example": "The female bird sat on the eggs.",
+  "status": "Not started"
+ },
+ {
+  "serial": 117,
+  "word": "Locate",
+  "definition": "To find where something is.",
+  "example": "We used a map to locate the park.",
+  "status": "Not started"
+ },
+ {
+  "serial": 118,
+  "word": "Prefer",
+  "definition": "To like one thing more than another.",
+  "example": "I prefer apples to oranges.",
+  "status": "Not started"
+ },
+ {
+  "serial": 119,
+  "word": "Range",
+  "definition": "The area or amount between the lowest and highest.",
+  "example": "The mountains range across the state.",
+  "status": "Not started"
+ },
+ {
+  "serial": 120,
+  "word": "Variety",
+  "definition": "Many different kinds of something.",
+  "example": "The store sells a variety of fruits.",
+  "status": "Not started"
+ },
+ {
+  "serial": 121,
+  "word": "Cure",
+  "definition": "Something that makes a sick person well.",
+  "example": "Rest and medicine helped cure his cold.",
+  "status": "Not started"
+ },
+ {
+  "serial": 122,
+  "word": "Universal",
+  "definition": "For everyone or everything, everywhere.",
+  "example": "Kindness is a universal language.",
+  "status": "Not started"
+ },
+ {
+  "serial": 123,
+  "word": "Phobia",
+  "definition": "A very strong fear of something.",
+  "example": "She has a phobia of spiders.",
+  "status": "Not started"
+ },
+ {
+  "serial": 124,
+  "word": "Interpret",
+  "definition": "To explain what something means.",
+  "example": "He helped interpret the difficult poem.",
+  "status": "Not started"
+ },
+ {
+  "serial": 125,
+  "word": "Dedicated",
+  "definition": "Working hard for a purpose and not giving up.",
+  "example": "She is dedicated to practicing piano every day.",
+  "status": "Not started"
+ },
+ {
+  "serial": 126,
+  "word": "Shed New Light",
+  "definition": "To help people understand something better.",
+  "example": "The new clue helped shed new light on the mystery.",
+  "status": "Not started"
+ },
+ {
+  "serial": 127,
+  "word": "History",
+  "definition": "The study of past events.",
+  "example": "We learned about California history in class.",
+  "status": "Not started"
+ },
+ {
+  "serial": 128,
+  "word": "Premier",
+  "definition": "The first, best, or most important.",
+  "example": "It is the premier school in the city.",
+  "status": "Not started"
+ },
+ {
+  "serial": 129,
+  "word": "Intrepid",
+  "definition": "Very brave and not afraid of danger.",
+  "example": "The intrepid explorer crossed the desert.",
+  "status": "Not started"
+ },
+ {
+  "serial": 130,
+  "word": "Hibernate",
+  "definition": "To sleep through the winter to save energy.",
+  "example": "Bears hibernate during the cold winter.",
+  "status": "Not started"
+ },
+ {
+  "serial": 131,
+  "word": "Demand",
+  "definition": "To ask for something strongly, or how much people want something.",
+  "example": "There is a high demand for fresh bread.",
+  "status": "Not started"
+ },
+ {
+  "serial": 132,
+  "word": "Supply",
+  "definition": "The amount of something that is available.",
+  "example": "The school has a good supply of pencils.",
+  "status": "Not started"
+ },
+ {
+  "serial": 133,
+  "word": "Restore",
+  "definition": "To bring something back to how it was before.",
+  "example": "Workers will restore the old building.",
+  "status": "Not started"
+ },
+ {
+  "serial": 134,
+  "word": "Leaning",
+  "definition": "Tilting or resting against something.",
+  "example": "The ladder is leaning against the wall.",
+  "status": "Not started"
+ },
+ {
+  "serial": 135,
+  "word": "Impact",
+  "definition": "A strong effect, or a hit.",
+  "example": "The rain had a big impact on the crops.",
+  "status": "Not started"
+ },
+ {
+  "serial": 136,
+  "word": "Repair",
+  "definition": "To fix something that is broken.",
+  "example": "Dad will repair the broken chair.",
+  "status": "Not started"
+ },
+ {
+  "serial": 137,
+  "word": "Unfortunate",
+  "definition": "Unlucky or sad.",
+  "example": "It was unfortunate that the game was canceled.",
+  "status": "Not started"
+ },
+ {
+  "serial": 138,
+  "word": "Making the most of it",
+  "definition": "Using a situation in the best possible way.",
+  "example": "It rained on our picnic, but we were making the most of it by playing games inside.",
+  "status": "Not started"
+ },
+ {
+  "serial": 139,
+  "word": "Solution",
+  "definition": "The answer to a problem.",
+  "example": "We found a solution to the math problem.",
+  "status": "Not started"
+ },
+ {
+  "serial": 140,
+  "word": "Facts",
+  "definition": "Things that are true and can be proved.",
+  "example": "The book is full of facts about animals.",
+  "status": "Not started"
+ },
+ {
+  "serial": 141,
+  "word": "Opinion",
+  "definition": "What someone thinks or believes.",
+  "example": "In my opinion, summer is the best season.",
+  "status": "Not started"
+ },
+ {
+  "serial": 142,
+  "word": "Tutor",
+  "definition": "A teacher who helps one student or a small group.",
+  "example": "My tutor helps me with reading.",
+  "status": "Not started"
+ },
+ {
+  "serial": 143,
+  "word": "Distraction",
+  "definition": "Something that takes your attention away.",
+  "example": "The loud noise was a distraction during the test.",
+  "status": "Not started"
+ },
+ {
+  "serial": 144,
+  "word": "Champion",
+  "definition": "A winner, or someone who supports a cause.",
+  "example": "She is the spelling bee champion.",
+  "status": "Not started"
+ },
+ {
+  "serial": 145,
+  "word": "Championship",
+  "definition": "A contest to find the best winner.",
+  "example": "Our team won the championship game.",
+  "status": "Not started"
+ },
+ {
+  "serial": 146,
+  "word": "Treasure",
+  "definition": "Valuable things, like gold or jewels.",
+  "example": "The pirates buried treasure on the island.",
+  "status": "Not started"
+ },
+ {
+  "serial": 147,
+  "word": "Overflow",
+  "definition": "To flow over the edge because there is too much.",
+  "example": "Rain caused the river to overflow its banks.",
+  "status": "Not started"
+ },
+ {
+  "serial": 148,
+  "word": "Damage",
+  "definition": "Harm done to something.",
+  "example": "The storm caused damage to the roof.",
+  "status": "Not started"
+ },
+ {
+  "serial": 149,
+  "word": "Observe",
+  "definition": "To watch carefully.",
+  "example": "We observe the plants as they grow.",
+  "status": "Not started"
+ },
+ {
+  "serial": 150,
+  "word": "Observer",
+  "definition": "A person who watches something.",
+  "example": "The observer wrote notes about the birds.",
+  "status": "Not started"
+ },
+ {
+  "serial": 151,
+  "word": "Research",
+  "definition": "Careful study to learn new facts.",
+  "example": "She did research for her science project.",
+  "status": "Not started"
+ },
+ {
+  "serial": 152,
+  "word": "Researcher",
+  "definition": "A person who studies something carefully to learn facts.",
+  "example": "The researcher studied ocean animals.",
+  "status": "Not started"
+ },
+ {
+  "serial": 153,
+  "word": "Discovery",
+  "definition": "Finding something new.",
+  "example": "The discovery of the fossil excited scientists.",
+  "status": "Not started"
+ },
+ {
+  "serial": 154,
+  "word": "Herd",
+  "definition": "A group of animals that live or move together.",
+  "example": "A herd of cows grazed in the field.",
+  "status": "Not started"
+ },
+ {
+  "serial": 155,
+  "word": "Escape",
+  "definition": "To get away from danger or a place.",
+  "example": "The cat tried to escape through the open door.",
+  "status": "Not started"
+ },
+ {
+  "serial": 156,
+  "word": "Encourage",
+  "definition": "To give someone support or confidence.",
+  "example": "Her teacher encouraged her to keep trying.",
+  "status": "Not started"
+ },
+ {
+  "serial": 157,
+  "word": "Discourage",
+  "definition": "To make someone lose confidence or stop trying.",
+  "example": "Do not let one mistake discourage you.",
+  "status": "Not started"
+ },
+ {
+  "serial": 158,
+  "word": "Synonym",
+  "definition": "A word that means almost the same as another word.",
+  "example": "Happy is a synonym for joyful.",
+  "status": "Not started"
+ },
+ {
+  "serial": 159,
+  "word": "Antonym",
+  "definition": "A word that means the opposite of another word.",
+  "example": "Hot is an antonym of cold.",
+  "status": "Not started"
+ },
+ {
+  "serial": 160,
+  "word": "Opposite",
+  "definition": "Completely different, or on the other side.",
+  "example": "Day is the opposite of night.",
+  "status": "Not started"
+ },
+ {
+  "serial": 161,
+  "word": "Focus",
+  "definition": "To pay close attention to one thing.",
+  "example": "Please focus on your work.",
+  "status": "Not started"
+ },
+ {
+  "serial": 162,
+  "word": "Giggle",
+  "definition": "To laugh in a silly, quiet way.",
+  "example": "The joke made Sankalp giggle.",
+  "status": "Not started"
+ },
+ {
+  "serial": 163,
+  "word": "Usual",
+  "definition": "Normal or happening most of the time.",
+  "example": "We took our usual route to school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 164,
+  "word": "Unusual",
+  "definition": "Not normal or different from what is expected.",
+  "example": "It is unusual to see snow here.",
+  "status": "Not started"
+ },
+ {
+  "serial": 165,
+  "word": "Stretches",
+  "definition": "Extends or spreads out over an area or distance.",
+  "example": "The beach stretches for miles along the coast.",
+  "status": "Not started"
+ },
+ {
+  "serial": 166,
+  "word": "Volunteer",
+  "definition": "A person who offers to help without being paid.",
+  "example": "She was a volunteer at the school library.",
+  "status": "Not started"
+ },
+ {
+  "serial": 167,
+  "word": "Responsible / Responsibility",
+  "definition": "Being trusted to do what you should do; a duty you must take care of.",
+  "example": "It is your responsibility to be responsible for feeding the dog.",
+  "status": "Not started"
+ },
+ {
+  "serial": 168,
+  "word": "Effect",
+  "definition": "A change or result caused by something.",
+  "example": "The rain had a good effect on the dry plants.",
+  "status": "Not started"
+ },
+ {
+  "serial": 169,
+  "word": "Flood",
+  "definition": "A large amount of water covering land that is usually dry.",
+  "example": "The flood covered the road after heavy rain.",
+  "status": "Not started"
+ },
+ {
+  "serial": 170,
+  "word": "Stormed",
+  "definition": "Rushed in or out angrily, or attacked suddenly.",
+  "example": "He stormed out of the room when he lost the game.",
+  "status": "Not started"
+ },
+ {
+  "serial": 171,
+  "word": "Examine",
+  "definition": "To look at something closely and carefully.",
+  "example": "The doctor will examine your throat.",
+  "status": "Not started"
+ },
+ {
+  "serial": 172,
+  "word": "Grazing",
+  "definition": "Eating grass while moving around in a field.",
+  "example": "The cows were grazing in the green field.",
+  "status": "Not started"
+ },
+ {
+  "serial": 173,
+  "word": "Chicken Out",
+  "definition": "To decide not to do something because you are scared.",
+  "example": "He was going to dive, but he decided to chicken out.",
+  "status": "Not started"
+ },
+ {
+  "serial": 174,
+  "word": "Thesis",
+  "definition": "The main idea or opinion that a writer tries to prove.",
+  "example": "Her thesis was that exercise helps students learn better.",
+  "status": "Not started"
+ },
+ {
+  "serial": 175,
+  "word": "Interaction",
+  "definition": "The way people or things act with or affect each other.",
+  "example": "Their friendly interaction made the new student feel welcome.",
+  "status": "Not started"
+ },
+ {
+  "serial": 176,
+  "word": "Turned out",
+  "definition": "Ended up being a certain way in the end.",
+  "example": "The picnic turned out to be fun even though it rained.",
+  "status": "Not started"
+ },
+ {
+  "serial": 177,
+  "word": "Embarrassed",
+  "definition": "Feeling shy, awkward, or ashamed.",
+  "example": "He felt embarrassed when he tripped in front of the class.",
+  "status": "Not started"
+ },
+ {
+  "serial": 178,
+  "word": "Social",
+  "definition": "Related to being with other people.",
+  "example": "Lunch is a social time to talk with friends.",
+  "status": "Not started"
+ },
+ {
+  "serial": 179,
+  "word": "Society",
+  "definition": "All the people living together in a community or country.",
+  "example": "Rules help society stay safe and fair.",
+  "status": "Not started"
+ },
+ {
+  "serial": 180,
+  "word": "Response",
+  "definition": "An answer or reaction to something.",
+  "example": "Her response to the question was correct.",
+  "status": "Not started"
+ },
+ {
+  "serial": 181,
+  "word": "Regret",
+  "definition": "To feel sorry about something you did or did not do.",
+  "example": "I regret not studying for the test.",
+  "status": "Not started"
+ },
+ {
+  "serial": 182,
+  "word": "Information",
+  "definition": "Facts or details about something.",
+  "example": "The book gives information about planets.",
+  "status": "Not started"
+ },
+ {
+  "serial": 183,
+  "word": "Strategy",
+  "definition": "A careful plan to reach a goal.",
+  "example": "Our strategy was to pass the ball quickly.",
+  "status": "Not started"
+ },
+ {
+  "serial": 184,
+  "word": "Influence",
+  "definition": "The power to affect how someone thinks or acts.",
+  "example": "A good teacher can influence students to love reading.",
+  "status": "Not started"
+ },
+ {
+  "serial": 185,
+  "word": "Trend",
+  "definition": "Something that becomes popular or happens more often over time.",
+  "example": "Wearing bright shoes is a new trend at school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 186,
+  "word": "Inspire",
+  "definition": "To make someone want to do something good or creative.",
+  "example": "Her story can inspire others to be brave.",
+  "status": "Not started"
+ },
+ {
+  "serial": 187,
+  "word": "Popular",
+  "definition": "Liked by many people.",
+  "example": "Soccer is a popular sport at our school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 188,
+  "word": "Supposed to",
+  "definition": "Expected or required to do something.",
+  "example": "You are supposed to wear a helmet when you ride a bike.",
+  "status": "Not started"
+ },
+ {
+  "serial": 189,
+  "word": "Caught his eye",
+  "definition": "Got his attention because it looked interesting.",
+  "example": "The shiny red bike caught his eye.",
+  "status": "Not started"
+ },
+ {
+  "serial": 190,
+  "word": "Ended up",
+  "definition": "Finally became or arrived somewhere after other things happened.",
+  "example": "We took a wrong turn and ended up at the park.",
+  "status": "Not started"
+ },
+ {
+  "serial": 191,
+  "word": "Predator",
+  "definition": "An animal that hunts other animals for food.",
+  "example": "A lion is a predator that hunts zebras.",
+  "status": "Not started"
+ },
+ {
+  "serial": 192,
+  "word": "Prey",
+  "definition": "An animal that is hunted by another animal for food.",
+  "example": "The rabbit is prey for the fox.",
+  "status": "Not started"
+ },
+ {
+  "serial": 193,
+  "word": "Pigsty",
+  "definition": "A place where pigs are kept, or a very messy place.",
+  "example": "His bedroom looked like a pigsty.",
+  "status": "Not started"
+ },
+ {
+  "serial": 194,
+  "word": "Herbivore",
+  "definition": "An animal that eats only plants.",
+  "example": "A cow is a herbivore because it eats grass.",
+  "status": "Not started"
+ },
+ {
+  "serial": 195,
+  "word": "Carnivore",
+  "definition": "An animal that eats meat.",
+  "example": "A tiger is a carnivore that eats other animals.",
+  "status": "Not started"
+ },
+ {
+  "serial": 196,
+  "word": "Omnivore",
+  "definition": "An animal or person that eats both plants and meat.",
+  "example": "A bear is an omnivore because it eats berries and fish.",
+  "status": "Not started"
+ },
+ {
+  "serial": 197,
+  "word": "Carnival",
+  "definition": "A fun fair with games, rides, and food.",
+  "example": "We rode the Ferris wheel at the carnival.",
+  "status": "Not started"
+ },
+ {
+  "serial": 198,
+  "word": "Shown up",
+  "definition": "Arrived or appeared somewhere.",
+  "example": "He had shown up late for practice.",
+  "status": "Not started"
+ },
+ {
+  "serial": 199,
+  "word": "Overwhelmed",
+  "definition": "Feeling like something is too much to handle.",
+  "example": "She felt overwhelmed by all her homework.",
+  "status": "Not started"
+ },
+ {
+  "serial": 200,
+  "word": "Hold Your Horses",
+  "definition": "Wait a moment and be patient.",
+  "example": "Hold your horses, we are not ready to leave yet.",
+  "status": "Not started"
+ },
+ {
+  "serial": 201,
+  "word": "I smell a rat",
+  "definition": "I think something is wrong or someone is being dishonest.",
+  "example": "The story kept changing, so I smell a rat.",
+  "status": "Not started"
+ },
+ {
+  "serial": 202,
+  "word": "Amphibian",
+  "definition": "An animal that can live both in water and on land.",
+  "example": "A frog is an amphibian.",
+  "status": "Not started"
+ },
+ {
+  "serial": 203,
+  "word": "Stars smiling down / Sun smiling down",
+  "definition": "A poetic way of saying the stars or sun shine brightly and happily above.",
+  "example": "We camped outside with the stars smiling down on us.",
+  "status": "Not started"
+ },
+ {
+  "serial": 204,
+  "word": "Dragging his feet",
+  "definition": "Moving slowly or delaying because he does not want to do something.",
+  "example": "He was dragging his feet about cleaning his room.",
+  "status": "Not started"
+ },
+ {
+  "serial": 205,
+  "word": "Professional",
+  "definition": "A person who does a job for pay and is skilled at it.",
+  "example": "A professional soccer player practices every day.",
+  "status": "Not started"
+ },
+ {
+  "serial": 206,
+  "word": "Aqua",
+  "definition": "A light blue-green color, like clear water.",
+  "example": "She wore an aqua shirt to school.",
+  "status": "Not started"
+ },
+ {
+  "serial": 207,
+  "word": "Encyclopedia",
+  "definition": "A book or set of books with facts about many subjects.",
+  "example": "We looked up volcanoes in the encyclopedia.",
+  "status": "Not started"
+ },
+ {
+  "serial": 208,
+  "word": "Pollination",
+  "definition": "Moving pollen from one flower to another so plants can make seeds.",
+  "example": "Bees help with pollination when they visit flowers.",
+  "status": "Not started"
+ },
+ {
+  "serial": 209,
+  "word": "Metamorphism",
+  "definition": "The change of rocks by heat and pressure deep inside Earth.",
+  "example": "Metamorphism can turn limestone into marble.",
+  "status": "Not started"
+ },
+ {
+  "serial": 210,
+  "word": "Criticized",
+  "definition": "Said what was wrong or bad about someone or something.",
+  "example": "He criticized the movie because it was too slow.",
+  "status": "Not started"
+ },
+ {
+  "serial": 211,
+  "word": "Contradict",
+  "definition": "To say the opposite of what someone else said.",
+  "example": "Do not contradict your teacher without proof.",
+  "status": "Not started"
+ }
+]

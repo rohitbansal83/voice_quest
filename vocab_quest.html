@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Sankalp's Word Quest + Conjunction Quest</title>
+<!--
+  Standalone backup copy of Sankalp's vocabulary game.
+  The live game (saved progress across devices + automatic Notion word sync)
+  is hosted on Muse. This single file works on its own: all 211 words and
+  900 conjunction sentences are embedded below, and progress is kept in this
+  browser's localStorage. No network requests are made.
+  Word data source: Notion page "Vocab for Sankalp" (211 words, Dec 2026).
+-->
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#eaf6fb; --surface:#ffffff; --surface-alt:#fff7e0; --text:#173042;
+  --dim:#52707f; --border:#cfe6ef; --accent:#0e7490; --on-accent:#ffffff;
+  --amber:#d97706; --amber-bg:#fef3c7; --coral:#e11d63; --coral-bg:#ffe4ec;
+  --leaf:#15803d; --leaf-bg:#dcfce7; --violet:#7c3aed; --violet-bg:#ede9fe;
+  --shadow:0 6px 24px rgba(14,90,116,.14); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0b2231; --surface:#123043; --surface-alt:#173a2c; --text:#eef7fb;
+    --dim:#a8c3d1; --border:#24506a; --accent:#22b8dd; --on-accent:#06222e;
+    --amber:#fbbf24; --amber-bg:#3a2c07; --coral:#fda4af; --coral-bg:#3d1220;
+    --leaf:#4ade80; --leaf-bg:#0f2f1a; --violet:#c4b5fd; --violet-bg:#2a1a4d;
+    --shadow:0 6px 24px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.45;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:900px;margin:0 auto;padding:14px 16px 48px}
+.backup-note{
+  background:var(--amber-bg);color:var(--text);border:2px dashed var(--amber);
+  border-radius:14px;padding:9px 14px;font-size:.92rem;font-weight:700;text-align:center;
+}
+.statsbar{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;
+  margin:14px 0 4px;
+}
+.stat{
+  background:var(--surface);border:2px solid var(--border);border-radius:999px;
+  padding:6px 14px;font-weight:800;box-shadow:var(--shadow);white-space:nowrap;
+}
+.icon-btn{
+  background:var(--surface);border:2px solid var(--border);border-radius:999px;
+  width:44px;height:44px;font-size:1.15rem;box-shadow:var(--shadow);
+}
+h1{font-size:clamp(1.9rem,6vw,2.7rem);margin:.35em 0 .1em;text-align:center;line-height:1.15}
+.subtitle{text-align:center;color:var(--dim);font-weight:700;margin:0 0 20px}
+.quest-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:640px){.quest-grid{grid-template-columns:1fr}}
+.quest-card{
+  background:var(--surface);border:3px solid var(--border);border-radius:26px;
+  padding:22px;box-shadow:var(--shadow);text-align:center;
+}
+.quest-card .big-emoji{font-size:3rem;line-height:1}
+.quest-card h2{margin:.25em 0 .15em;font-size:1.55rem}
+.quest-card p{color:var(--dim);font-weight:700;margin:.2em 0 12px}
+.progress-track{background:var(--border);border-radius:999px;height:14px;overflow:hidden;margin:10px 0 4px}
+.progress-fill{background:linear-gradient(90deg,var(--accent),var(--leaf));height:100%;border-radius:999px;transition:width .5s ease}
+.progress-label{font-size:.88rem;font-weight:800;color:var(--dim)}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.btn{
+  border:none;border-radius:999px;padding:12px 24px;font-weight:900;font-size:1.05rem;
+  background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow);
+  transition:transform .12s ease;
+}
+.btn:active{transform:scale(.96)}
+.btn.secondary{background:var(--surface-alt);color:var(--text);border:2px solid var(--border)}
+.btn.amber{background:var(--amber);color:#fff}
+.btn.violet{background:var(--violet);color:#fff}
+@media (prefers-color-scheme:dark){.btn.amber,.btn.violet{color:#1a1205}}
+.btn:disabled{opacity:.45;cursor:default}
+.panel{
+  background:var(--surface);border:3px solid var(--border);border-radius:26px;
+  padding:22px;box-shadow:var(--shadow);margin-top:16px;
+}
+.top-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top-row h2{margin:0;font-size:1.5rem;flex:1}
+.back-btn{
+  background:var(--surface-alt);border:2px solid var(--border);border-radius:999px;
+  padding:8px 18px;font-weight:900;
+}
+label.field{display:block;font-weight:900;margin:16px 0 6px}
+select,input[type="text"],input[type="search"]{
+  width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:14px;
+  background:var(--surface);min-height:48px;font-weight:700;
+}
+select:focus,input:focus{outline:3px solid var(--accent);outline-offset:1px}
+.segmented{display:flex;gap:8px;flex-wrap:wrap}
+.segmented button{
+  flex:1;min-width:130px;border:2px solid var(--border);background:var(--surface-alt);
+  border-radius:14px;padding:12px 10px;font-weight:900;
+}
+.segmented button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.flashcard{
+  margin:18px auto 6px;max-width:560px;min-height:230px;border-radius:26px;
+  background:linear-gradient(145deg,var(--surface-alt),var(--surface));
+  border:3px solid var(--amber);box-shadow:var(--shadow);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:26px 22px;cursor:pointer;width:100%;
+}
+.flashcard .serial{font-size:.85rem;font-weight:900;color:var(--dim);letter-spacing:.04em}
+.flashcard .word{font-size:clamp(2rem,8vw,3rem);font-weight:900;margin:.1em 0;line-height:1.1}
+.flashcard .tap-hint{color:var(--dim);font-weight:800;font-size:.92rem}
+.flashcard .definition{font-size:1.22rem;font-weight:800;margin:.2em 0}
+.flashcard .example{color:var(--dim);font-weight:700;font-style:italic;margin:.3em 0 0}
+.card-nav{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
+.card-nav .count{font-weight:900;color:var(--dim);min-width:74px;text-align:center}
+.chip-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{
+  border:2px solid var(--border);background:var(--surface-alt);border-radius:999px;
+  padding:8px 14px;font-weight:800;min-height:40px;
+}
+.chip.current{border-color:var(--amber);background:var(--amber-bg)}
+.chip .star{color:var(--amber)}
+.search-results{margin-top:10px;display:grid;gap:8px}
+.search-hit{
+  text-align:left;background:var(--surface-alt);border:2px solid var(--border);
+  border-radius:14px;padding:10px 14px;font-weight:700;width:100%;
+}
+.search-hit b{font-size:1.05rem}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:16px}
+.cat-card{background:var(--surface);border:3px solid var(--border);border-radius:22px;padding:16px;box-shadow:var(--shadow)}
+.cat-card h3{margin:.1em 0;font-size:1.18rem}
+.cat-card .purpose{color:var(--dim);font-weight:700;font-size:.94rem;margin:.15em 0}
+.cat-card .btn-row{justify-content:flex-start}
+.cat-card .btn{padding:10px 18px;font-size:.98rem}
+.example-list{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.example-list li{background:var(--surface-alt);border:2px solid var(--border);border-radius:14px;padding:10px 14px;font-weight:700}
+.example-list b{color:var(--accent)}
+.quiz-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.quiz-head .qcount{font-weight:900;color:var(--dim)}
+.quiz-head .progress-track{flex:1;margin:0;min-width:120px}
+.purpose-tag{
+  display:inline-block;background:var(--violet-bg);color:var(--violet);
+  border-radius:999px;padding:4px 14px;font-weight:900;font-size:.92rem;margin-top:14px;
+}
+.question{font-size:clamp(1.25rem,4.5vw,1.6rem);font-weight:900;margin:14px 0 6px;line-height:1.35}
+.question .blank{color:var(--coral);letter-spacing:.05em}
+.q-hint{color:var(--dim);font-weight:700;margin:4px 0 0}
+.choices{display:grid;gap:12px;margin-top:18px}
+@media(min-width:640px){.choices.two-col{grid-template-columns:1fr 1fr}}
+.choice{
+  text-align:left;background:var(--surface-alt);border:3px solid var(--border);
+  border-radius:18px;padding:16px 18px;font-weight:800;font-size:1.08rem;width:100%;
+  transition:transform .12s ease,border-color .12s ease;
+}
+.choice:active{transform:scale(.98)}
+.choice.correct{background:var(--leaf-bg);border-color:var(--leaf)}
+.choice.wrong{background:var(--coral-bg);border-color:var(--coral);opacity:.75}
+.choice:disabled{cursor:default}
+.type-row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.type-row input{flex:1;min-width:180px;font-size:1.15rem}
+.feedback{
+  margin-top:18px;border-radius:18px;padding:16px 18px;font-weight:800;font-size:1.08rem;
+  border:3px solid var(--border);background:var(--surface-alt);
+}
+.feedback.good{background:var(--leaf-bg);border-color:var(--leaf)}
+.feedback.try{background:var(--amber-bg);border-color:var(--amber)}
+.feedback .why{display:block;margin-top:6px;font-weight:700}
+.feedback .points{color:var(--amber);font-weight:900}
+.results{text-align:center;padding:10px 0}
+.results .trophy{font-size:4rem;line-height:1.1}
+.results h2{font-size:2rem;margin:.2em 0}
+.results p{font-weight:800;color:var(--dim);font-size:1.12rem}
+footer{margin-top:34px;text-align:center;color:var(--dim);font-weight:700;font-size:.92rem}
+.reset-zone{text-align:center;margin-top:26px}
+.reset-zone button{background:none;border:none;color:var(--dim);font-weight:800;text-decoration:underline;min-height:44px;padding:8px 14px}
+.confetti-piece{position:fixed;top:-16px;z-index:60;pointer-events:none;border-radius:3px;animation:confetti-fall linear forwards}
+@keyframes confetti-fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+.star-burst{position:fixed;z-index:61;pointer-events:none;font-size:1.7rem;animation:star-float 1.15s ease-out forwards}
+@keyframes star-float{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translateY(-90px) scale(1.25);opacity:0}}
+.pop{animation:pop-in .4s ease both}
+@keyframes pop-in{0%{transform:scale(.7);opacity:0}60%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .confetti-piece,.star-burst,.pop{animation:none}
+  .btn,.choice{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="backup-note">💾 Backup copy — the live game with saved progress and Notion sync is hosted on Muse. Progress here is saved only in this browser.</div>
+  <div class="statsbar" id="statsbar" aria-live="polite"></div>
+  <main id="app"></main>
+  <footer>Word Quest: 211 words from “Vocab for Sankalp” · Conjunction Quest: 900 sentences · No timers, no points lost — just practice! 🌈</footer>
+</div>
+<script>
+"use strict";
+const WORDS=[{"serial": 1, "word": "otherwise", "definition": "If not; or else. It tells what will happen if something is not done. It can also mean in a different way.", "example": "Please finish your homework now; otherwise, you will not have time to play."}, {"serial": 2, "word": "incident", "definition": "An event or happening, often one that is unexpected or unpleasant.", "example": "There was a small incident at school when two students bumped into each other in the hallway."}, {"serial": 3, "word": "event", "definition": "Something that happens, especially something important or planned.", "example": "The school concert is an event that Sankalp is excited about."}, {"serial": 4, "word": "Climate", "definition": "The usual weather of a place over a long time.", "example": "California has a warm, sunny climate."}, {"serial": 5, "word": "Geography", "definition": "The study of Earth, its land, water, and places.", "example": "In geography, we learned about mountains and rivers."}, {"serial": 6, "word": "Fertile", "definition": "Soil that is good for growing plants.", "example": "Farmers plant seeds in fertile soil."}, {"serial": 7, "word": "Conservation", "definition": "Protecting nature and using resources carefully.", "example": "Conservation helps save water and forests."}, {"serial": 8, "word": "Regulate", "definition": "To control something with rules.", "example": "Traffic lights regulate cars at the crossing."}, {"serial": 9, "word": "Coast", "definition": "The land next to the ocean or sea.", "example": "We walked along the coast and watched the waves."}, {"serial": 10, "word": "Erosion", "definition": "When water, wind, or ice slowly wears away land.", "example": "Erosion changed the shape of the river bank."}, {"serial": 11, "word": "Transport", "definition": "To move people or things from one place to another.", "example": "Trucks transport food to grocery stores."}, {"serial": 12, "word": "Port", "definition": "A place where ships load and unload goods.", "example": "The ship stopped at the port to unload boxes."}, {"serial": 13, "word": "Import", "definition": "To bring goods into a country from another country.", "example": "The United States imports coffee from other countries."}, {"serial": 14, "word": "Export", "definition": "To send goods to another country to sell.", "example": "Farmers export almonds to countries around the world."}, {"serial": 15, "word": "Trade", "definition": "Buying and selling goods or services.", "example": "Trade between countries helps people get things they need."}, {"serial": 16, "word": "Economy", "definition": "The system of making, buying, and selling goods and services.", "example": "A strong economy means many people have jobs."}, {"serial": 17, "word": "Tourism", "definition": "Traveling to places for fun and visiting sights.", "example": "Tourism brings many visitors to San Francisco."}, {"serial": 18, "word": "Marine", "definition": "Related to the sea or ocean.", "example": "Dolphins are marine animals."}, {"serial": 19, "word": "Commerce", "definition": "Buying and selling goods, especially in large amounts.", "example": "Commerce is busy at the shopping center."}, {"serial": 20, "word": "Harbor", "definition": "A safe place where ships can stay near the shore.", "example": "Boats rested in the harbor during the storm."}, {"serial": 21, "word": "Agriculture", "definition": "Farming and growing crops or raising animals.", "example": "Agriculture provides food for many people."}, {"serial": 22, "word": "Crops", "definition": "Plants grown by farmers for food or other uses.", "example": "Corn and wheat are important crops."}, {"serial": 23, "word": "Irrigation", "definition": "Bringing water to fields to help crops grow.", "example": "Irrigation helps crops grow in dry places."}, {"serial": 24, "word": "Harvesting", "definition": "Gathering crops when they are ready.", "example": "Farmers are harvesting apples in the orchard."}, {"serial": 25, "word": "Resources", "definition": "Things people use to meet their needs.", "example": "Water, wood, and sunlight are resources."}, {"serial": 26, "word": "Natural Resource", "definition": "Something from nature that people use.", "example": "Trees are a natural resource."}, {"serial": 27, "word": "Human Resource", "definition": "People and their skills that help do work.", "example": "Teachers are an important human resource at school."}, {"serial": 28, "word": "Environment", "definition": "The air, water, land, plants, and animals around us.", "example": "We should keep our environment clean."}, {"serial": 29, "word": "Landscape", "definition": "The way land looks, including hills, fields, and trees.", "example": "The green landscape looked beautiful in spring."}, {"serial": 30, "word": "Features", "definition": "Important parts or qualities of something.", "example": "Mountains and rivers are features of California."}, {"serial": 31, "word": "Oak", "definition": "A strong tree that grows acorns.", "example": "A big oak tree gave us shade at the park."}, {"serial": 32, "word": "Delta", "definition": "Land formed where a river drops soil as it meets a larger body of water.", "example": "The river delta is good for farming."}, {"serial": 33, "word": "Region", "definition": "An area of land with similar features.", "example": "The desert region is hot and dry."}, {"serial": 34, "word": "Drought", "definition": "A long time with very little or no rain.", "example": "During a drought, plants need extra water."}, {"serial": 35, "word": "Reservoir", "definition": "A lake where water is stored for people to use.", "example": "The reservoir supplies water to the city."}, {"serial": 36, "word": "Sediment", "definition": "Small pieces of rock, sand, or soil carried by water.", "example": "Sediment settled at the bottom of the river."}, {"serial": 37, "word": "Aqueduct", "definition": "A channel or pipe that carries water from one place to another.", "example": "The aqueduct brings water to farms and cities."}, {"serial": 38, "word": "Arid", "definition": "Very dry, with little rain.", "example": "Cactus plants grow well in arid deserts."}, {"serial": 39, "word": "Vast", "definition": "Very large or wide.", "example": "The vast ocean stretched as far as we could see."}, {"serial": 40, "word": "Heartland", "definition": "The central part of a country or region.", "example": "Farms cover much of America's heartland."}, {"serial": 41, "word": "Precipitation", "definition": "Water that falls from clouds as rain, snow, sleet, or hail.", "example": "Rain is a form of precipitation."}, {"serial": 42, "word": "Mountain Range", "definition": "A group or chain of mountains.", "example": "The Sierra Nevada is a mountain range in California."}, {"serial": 43, "word": "Recreation", "definition": "Activities people do for fun and relaxation.", "example": "Swimming and hiking are forms of recreation."}, {"serial": 44, "word": "Glacier", "definition": "A huge, slow-moving mass of ice.", "example": "The glacier slowly moved down the mountain."}, {"serial": 45, "word": "Watershed", "definition": "Land where water drains into the same river or lake.", "example": "Rain in our watershed flows into the bay."}, {"serial": 46, "word": "Ecosystem", "definition": "Living things and their environment working together.", "example": "A pond ecosystem includes fish, plants, and insects."}, {"serial": 47, "word": "Snowpack", "definition": "Snow that piles up and stays on the ground or mountains.", "example": "The snowpack melts in spring and fills rivers."}, {"serial": 48, "word": "Accumulate", "definition": "To gather or build up over time.", "example": "Snow began to accumulate on the roof."}, {"serial": 49, "word": "Granite", "definition": "A hard rock often used for buildings and counters.", "example": "The mountain is made of gray granite."}, {"serial": 50, "word": "Elevate", "definition": "To raise something up.", "example": "Use the lever to elevate the box."}, {"serial": 51, "word": "Summit", "definition": "The top of a mountain.", "example": "Climbers reached the summit of the mountain."}, {"serial": 52, "word": "Base", "definition": "The bottom part of something.", "example": "We camped at the base of the mountain."}, {"serial": 53, "word": "Canyon", "definition": "A deep valley with steep sides, often cut by a river.", "example": "The Grand Canyon is very deep and wide."}, {"serial": 54, "word": "Invasion", "definition": "When an army or group enters a place by force.", "example": "The invasion forced people to leave their homes."}, {"serial": 55, "word": "Habitat", "definition": "The natural home of a plant or animal.", "example": "A forest is the habitat of deer and birds."}, {"serial": 56, "word": "Adapting", "definition": "Changing to fit new conditions.", "example": "The fish is adapting to warmer water."}, {"serial": 57, "word": "Evaporation", "definition": "When liquid water turns into vapor and rises into the air.", "example": "Evaporation happens when puddles dry up in the sun."}, {"serial": 58, "word": "Oasis", "definition": "A place in a desert where water and plants are found.", "example": "The travelers rested at an oasis with palm trees and water."}, {"serial": 59, "word": "Freshwater", "definition": "Water that is not salty, found in rivers, lakes, and streams.", "example": "Fish in the lake live in freshwater."}, {"serial": 60, "word": "Basin", "definition": "A low area of land that collects water.", "example": "Rainwater flows into the river basin."}, {"serial": 61, "word": "Pollution", "definition": "Harmful dirt or chemicals that make air, water, or land dirty.", "example": "Pollution from factories can harm fish in the river."}, {"serial": 62, "word": "Inland", "definition": "Away from the coast, toward the middle of the land.", "example": "They traveled inland, far from the ocean."}, {"serial": 63, "word": "Industry", "definition": "Businesses that make goods or provide services.", "example": "The car industry builds many vehicles each year."}, {"serial": 64, "word": "Infrastructure", "definition": "The basic systems a place needs, like roads, bridges, and power lines.", "example": "Good infrastructure helps people travel safely."}, {"serial": 65, "word": "Population", "definition": "The number of people living in a place.", "example": "The population of the town is growing."}, {"serial": 66, "word": "Urbanization", "definition": "The growth of cities as more people move to live there.", "example": "Urbanization has made the city much larger."}, {"serial": 67, "word": "Corridor", "definition": "A long, narrow path or passageway.", "example": "We walked down the corridor to our classroom."}, {"serial": 68, "word": "Jewel", "definition": "A valuable stone used in jewelry, like a diamond or ruby.", "example": "The crown had a bright red jewel on it."}, {"serial": 69, "word": "Formed", "definition": "Made or created.", "example": "The children formed a circle for the game."}, {"serial": 70, "word": "Remarkable", "definition": "Very special or worthy of attention.", "example": "She made a remarkable discovery in science class."}, {"serial": 71, "word": "Scarce", "definition": "Hard to find because there is very little of it.", "example": "Water is scarce in the dry desert."}, {"serial": 72, "word": "Empire", "definition": "A large group of lands ruled by one leader.", "example": "The Roman Empire ruled many countries long ago."}, {"serial": 73, "word": "Affordable", "definition": "Not too expensive; able to be paid for.", "example": "We found an affordable bike at the store."}, {"serial": 74, "word": "Budget", "definition": "A plan for how to spend money.", "example": "Mom made a budget for our family trip."}, {"serial": 75, "word": "Allocated", "definition": "Set aside or given for a special purpose.", "example": "The teacher allocated ten minutes for reading."}, {"serial": 76, "word": "Efficient", "definition": "Working well without wasting time or energy.", "example": "An efficient worker finishes the job quickly and correctly."}, {"serial": 77, "word": "Tectonic Plates", "definition": "Huge pieces of Earth's outer layer that move slowly.", "example": "Earthquakes can happen when tectonic plates shift."}, {"serial": 78, "word": "Crust", "definition": "The hard outer layer of Earth.", "example": "We live on Earth's crust."}, {"serial": 79, "word": "Geo", "definition": "A word part meaning Earth.", "example": "The word geography starts with geo, meaning Earth."}, {"serial": 80, "word": "Logy", "definition": "A word part meaning the study of something.", "example": "Biology means the study of living things."}, {"serial": 81, "word": "Graph", "definition": "A drawing that shows information with lines or bars.", "example": "The graph shows how much rain fell each month."}, {"serial": 82, "word": "Stewardship", "definition": "Taking good care of something, like nature or resources.", "example": "Planting trees is good stewardship of the land."}, {"serial": 83, "word": "Recycling", "definition": "Using old materials again to make new things.", "example": "Recycling cans helps reduce waste."}, {"serial": 84, "word": "Renewable Resource", "definition": "A resource that can be replaced naturally, like sunlight or wind.", "example": "Solar power is a renewable resource."}, {"serial": 85, "word": "Sustain", "definition": "To keep something going or support it.", "example": "Plants need water to sustain life."}, {"serial": 86, "word": "Neglect", "definition": "To fail to take care of something.", "example": "If you neglect your plant, it may die."}, {"serial": 87, "word": "Litter", "definition": "Trash left lying on the ground.", "example": "Please pick up litter to keep the park clean."}, {"serial": 88, "word": "Timber", "definition": "Wood used for building.", "example": "Workers cut timber to build houses."}, {"serial": 89, "word": "Endangered", "definition": "In danger of disappearing forever.", "example": "The giant panda was once endangered."}, {"serial": 90, "word": "Crisp", "definition": "Firm, dry, and crunchy, or fresh and cool.", "example": "I ate a crisp apple for lunch."}, {"serial": 91, "word": "Frail", "definition": "Weak and easily broken or hurt.", "example": "The frail old bridge needed repair."}, {"serial": 92, "word": "Voyage", "definition": "A long journey, especially by ship.", "example": "The ship began its voyage across the ocean."}, {"serial": 93, "word": "Diligent", "definition": "Hardworking and careful.", "example": "The diligent student finished all her homework."}, {"serial": 94, "word": "Spy", "definition": "A person who secretly watches others to get information.", "example": "The spy hid and listened to the secret plan."}, {"serial": 95, "word": "Strayed", "definition": "Wandered away from the right path or place.", "example": "The lost dog strayed far from home."}, {"serial": 96, "word": "Blunted", "definition": "Made less sharp.", "example": "The knife was blunted and could not cut well."}, {"serial": 97, "word": "Duvet", "definition": "A soft, thick blanket filled with feathers or padding.", "example": "She covered herself with a warm duvet."}, {"serial": 98, "word": "Fond", "definition": "Liking someone or something very much.", "example": "Sankalp is fond of playing piano."}, {"serial": 99, "word": "Reliable", "definition": "Able to be trusted to do what is expected.", "example": "A reliable friend keeps promises."}, {"serial": 100, "word": "Civic", "definition": "Related to a city or its citizens.", "example": "Voting is an important civic duty."}, {"serial": 101, "word": "System", "definition": "A group of parts that work together.", "example": "The school bus system helps students get to school."}, {"serial": 102, "word": "Organ", "definition": "A part of the body that does a special job, like the heart.", "example": "The heart is an organ that pumps blood."}, {"serial": 103, "word": "Oxygen", "definition": "A gas in the air that people and animals need to breathe.", "example": "We breathe in oxygen from the air."}, {"serial": 104, "word": "Respiration", "definition": "The process of breathing in oxygen and breathing out carbon dioxide.", "example": "Respiration helps your body get oxygen."}, {"serial": 105, "word": "Compress", "definition": "To press something together to make it smaller.", "example": "He compressed the sponge in his hand."}, {"serial": 106, "word": "Carbon Dioxide", "definition": "A gas that people and animals breathe out.", "example": "Plants take in carbon dioxide from the air."}, {"serial": 107, "word": "Expand", "definition": "To become larger or spread out.", "example": "A balloon will expand when you blow air into it."}, {"serial": 108, "word": "Vessel", "definition": "A ship or boat, or a tube that carries blood.", "example": "The large vessel sailed across the sea."}, {"serial": 109, "word": "Command", "definition": "An order to do something.", "example": "The captain gave a command to the soldiers."}, {"serial": 110, "word": "Bundle", "definition": "A group of things tied or wrapped together.", "example": "He carried a bundle of sticks."}, {"serial": 111, "word": "Several", "definition": "More than two, but not many.", "example": "Several students raised their hands."}, {"serial": 112, "word": "Shed", "definition": "To lose or drop something, or a small building used for storage.", "example": "The tree will shed its leaves in fall."}, {"serial": 113, "word": "Fuse", "definition": "To join together, or a safety device that stops electrical flow.", "example": "Heat can fuse the two pieces of metal together."}, {"serial": 114, "word": "Form", "definition": "The shape of something, or to make something.", "example": "Water can form ice when it freezes."}, {"serial": 115, "word": "Male", "definition": "A boy or man, or a male animal.", "example": "The male lion has a large mane."}, {"serial": 116, "word": "Female", "definition": "A girl or woman, or a female animal.", "example": "The female bird sat on the eggs."}, {"serial": 117, "word": "Locate", "definition": "To find where something is.", "example": "We used a map to locate the park."}, {"serial": 118, "word": "Prefer", "definition": "To like one thing more than another.", "example": "I prefer apples to oranges."}, {"serial": 119, "word": "Range", "definition": "The area or amount between the lowest and highest.", "example": "The mountains range across the state."}, {"serial": 120, "word": "Variety", "definition": "Many different kinds of something.", "example": "The store sells a variety of fruits."}, {"serial": 121, "word": "Cure", "definition": "Something that makes a sick person well.", "example": "Rest and medicine helped cure his cold."}, {"serial": 122, "word": "Universal", "definition": "For everyone or everything, everywhere.", "example": "Kindness is a universal language."}, {"serial": 123, "word": "Phobia", "definition": "A very strong fear of something.", "example": "She has a phobia of spiders."}, {"serial": 124, "word": "Interpret", "definition": "To explain what something means.", "example": "He helped interpret the difficult poem."}, {"serial": 125, "word": "Dedicated", "definition": "Working hard for a purpose and not giving up.", "example": "She is dedicated to practicing piano every day."}, {"serial": 126, "word": "Shed New Light", "definition": "To help people understand something better.", "example": "The new clue helped shed new light on the mystery."}, {"serial": 127, "word": "History", "definition": "The study of past events.", "example": "We learned about California history in class."}, {"serial": 128, "word": "Premier", "definition": "The first, best, or most important.", "example": "It is the premier school in the city."}, {"serial": 129, "word": "Intrepid", "definition": "Very brave and not afraid of danger.", "example": "The intrepid explorer crossed the desert."}, {"serial": 130, "word": "Hibernate", "definition": "To sleep through the winter to save energy.", "example": "Bears hibernate during the cold winter."}, {"serial": 131, "word": "Demand", "definition": "To ask for something strongly, or how much people want something.", "example": "There is a high demand for fresh bread."}, {"serial": 132, "word": "Supply", "definition": "The amount of something that is available.", "example": "The school has a good supply of pencils."}, {"serial": 133, "word": "Restore", "definition": "To bring something back to how it was before.", "example": "Workers will restore the old building."}, {"serial": 134, "word": "Leaning", "definition": "Tilting or resting against something.", "example": "The ladder is leaning against the wall."}, {"serial": 135, "word": "Impact", "definition": "A strong effect, or a hit.", "example": "The rain had a big impact on the crops."}, {"serial": 136, "word": "Repair", "definition": "To fix something that is broken.", "example": "Dad will repair the broken chair."}, {"serial": 137, "word": "Unfortunate", "definition": "Unlucky or sad.", "example": "It was unfortunate that the game was canceled."}, {"serial": 138, "word": "Making the most of it", "definition": "Using a situation in the best possible way.", "example": "It rained on our picnic, but we were making the most of it by playing games inside."}, {"serial": 139, "word": "Solution", "definition": "The answer to a problem.", "example": "We found a solution to the math problem."}, {"serial": 140, "word": "Facts", "definition": "Things that are true and can be proved.", "example": "The book is full of facts about animals."}, {"serial": 141, "word": "Opinion", "definition": "What someone thinks or believes.", "example": "In my opinion, summer is the best season."}, {"serial": 142, "word": "Tutor", "definition": "A teacher who helps one student or a small group.", "example": "My tutor helps me with reading."}, {"serial": 143, "word": "Distraction", "definition": "Something that takes your attention away.", "example": "The loud noise was a distraction during the test."}, {"serial": 144, "word": "Champion", "definition": "A winner, or someone who supports a cause.", "example": "She is the spelling bee champion."}, {"serial": 145, "word": "Championship", "definition": "A contest to find the best winner.", "example": "Our team won the championship game."}, {"serial": 146, "word": "Treasure", "definition": "Valuable things, like gold or jewels.", "example": "The pirates buried treasure on the island."}, {"serial": 147, "word": "Overflow", "definition": "To flow over the edge because there is too much.", "example": "Rain caused the river to overflow its banks."}, {"serial": 148, "word": "Damage", "definition": "Harm done to something.", "example": "The storm caused damage to the roof."}, {"serial": 149, "word": "Observe", "definition": "To watch carefully.", "example": "We observe the plants as they grow."}, {"serial": 150, "word": "Observer", "definition": "A person who watches something.", "example": "The observer wrote notes about the birds."}, {"serial": 151, "word": "Research", "definition": "Careful study to learn new facts.", "example": "She did research for her science project."}, {"serial": 152, "word": "Researcher", "definition": "A person who studies something carefully to learn facts.", "example": "The researcher studied ocean animals."}, {"serial": 153, "word": "Discovery", "definition": "Finding something new.", "example": "The discovery of the fossil excited scientists."}, {"serial": 154, "word": "Herd", "definition": "A group of animals that live or move together.", "example": "A herd of cows grazed in the field."}, {"serial": 155, "word": "Escape", "definition": "To get away from danger or a place.", "example": "The cat tried to escape through the open door."}, {"serial": 156, "word": "Encourage", "definition": "To give someone support or confidence.", "example": "Her teacher encouraged her to keep trying."}, {"serial": 157, "word": "Discourage", "definition": "To make someone lose confidence or stop trying.", "example": "Do not let one mistake discourage you."}, {"serial": 158, "word": "Synonym", "definition": "A word that means almost the same as another word.", "example": "Happy is a synonym for joyful."}, {"serial": 159, "word": "Antonym", "definition": "A word that means the opposite of another word.", "example": "Hot is an antonym of cold."}, {"serial": 160, "word": "Opposite", "definition": "Completely different, or on the other side.", "example": "Day is the opposite of night."}, {"serial": 161, "word": "Focus", "definition": "To pay close attention to one thing.", "example": "Please focus on your work."}, {"serial": 162, "word": "Giggle", "definition": "To laugh in a silly, quiet way.", "example": "The joke made Sankalp giggle."}, {"serial": 163, "word": "Usual", "definition": "Normal or happening most of the time.", "example": "We took our usual route to school."}, {"serial": 164, "word": "Unusual", "definition": "Not normal or different from what is expected.", "example": "It is unusual to see snow here."}, {"serial": 165, "word": "Stretches", "definition": "Extends or spreads out over an area or distance.", "example": "The beach stretches for miles along the coast."}, {"serial": 166, "word": "Volunteer", "definition": "A person who offers to help without being paid.", "example": "She was a volunteer at the school library."}, {"serial": 167, "word": "Responsible / Responsibility", "definition": "Being trusted to do what you should do; a duty you must take care of.", "example": "It is your responsibility to be responsible for feeding the dog."}, {"serial": 168, "word": "Effect", "definition": "A change or result caused by something.", "example": "The rain had a good effect on the dry plants."}, {"serial": 169, "word": "Flood", "definition": "A large amount of water covering land that is usually dry.", "example": "The flood covered the road after heavy rain."}, {"serial": 170, "word": "Stormed", "definition": "Rushed in or out angrily, or attacked suddenly.", "example": "He stormed out of the room when he lost the game."}, {"serial": 171, "word": "Examine", "definition": "To look at something closely and carefully.", "example": "The doctor will examine your throat."}, {"serial": 172, "word": "Grazing", "definition": "Eating grass while moving around in a field.", "example": "The cows were grazing in the green field."}, {"serial": 173, "word": "Chicken Out", "definition": "To decide not to do something because you are scared.", "example": "He was going to dive, but he decided to chicken out."}, {"serial": 174, "word": "Thesis", "definition": "The main idea or opinion that a writer tries to prove.", "example": "Her thesis was that exercise helps students learn better."}, {"serial": 175, "word": "Interaction", "definition": "The way people or things act with or affect each other.", "example": "Their friendly interaction made the new student feel welcome."}, {"serial": 176, "word": "Turned out", "definition": "Ended up being a certain way in the end.", "example": "The picnic turned out to be fun even though it rained."}, {"serial": 177, "word": "Embarrassed", "definition": "Feeling shy, awkward, or ashamed.", "example": "He felt embarrassed when he tripped in front of the class."}, {"serial": 178, "word": "Social", "definition": "Related to being with other people.", "example": "Lunch is a social time to talk with friends."}, {"serial": 179, "word": "Society", "definition": "All the people living together in a community or country.", "example": "Rules help society stay safe and fair."}, {"serial": 180, "word": "Response", "definition": "An answer or reaction to something.", "example": "Her response to the question was correct."}, {"serial": 181, "word": "Regret", "definition": "To feel sorry about something you did or did not do.", "example": "I regret not studying for the test."}, {"serial": 182, "word": "Information", "definition": "Facts or details about something.", "example": "The book gives information about planets."}, {"serial": 183, "word": "Strategy", "definition": "A careful plan to reach a goal.", "example": "Our strategy was to pass the ball quickly."}, {"serial": 184, "word": "Influence", "definition": "The power to affect how someone thinks or acts.", "example": "A good teacher can influence students to love reading."}, {"serial": 185, "word": "Trend", "definition": "Something that becomes popular or happens more often over time.", "example": "Wearing bright shoes is a new trend at school."}, {"serial": 186, "word": "Inspire", "definition": "To make someone want to do something good or creative.", "example": "Her story can inspire others to be brave."}, {"serial": 187, "word": "Popular", "definition": "Liked by many people.", "example": "Soccer is a popular sport at our school."}, {"serial": 188, "word": "Supposed to", "definition": "Expected or required to do something.", "example": "You are supposed to wear a helmet when you ride a bike."}, {"serial": 189, "word": "Caught his eye", "definition": "Got his attention because it looked interesting.", "example": "The shiny red bike caught his eye."}, {"serial": 190, "word": "Ended up", "definition": "Finally became or arrived somewhere after other things happened.", "example": "We took a wrong turn and ended up at the park."}, {"serial": 191, "word": "Predator", "definition": "An animal that hunts other animals for food.", "example": "A lion is a predator that hunts zebras."}, {"serial": 192, "word": "Prey", "definition": "An animal that is hunted by another animal for food.", "example": "The rabbit is prey for the fox."}, {"serial": 193, "word": "Pigsty", "definition": "A place where pigs are kept, or a very messy place.", "example": "His bedroom looked like a pigsty."}, {"serial": 194, "word": "Herbivore", "definition": "An animal that eats only plants.", "example": "A cow is a herbivore because it eats grass."}, {"serial": 195, "word": "Carnivore", "definition": "An animal that eats meat.", "example": "A tiger is a carnivore that eats other animals."}, {"serial": 196, "word": "Omnivore", "definition": "An animal or person that eats both plants and meat.", "example": "A bear is an omnivore because it eats berries and fish."}, {"serial": 197, "word": "Carnival", "definition": "A fun fair with games, rides, and food.", "example": "We rode the Ferris wheel at the carnival."}, {"serial": 198, "word": "Shown up", "definition": "Arrived or appeared somewhere.", "example": "He had shown up late for practice."}, {"serial": 199, "word": "Overwhelmed", "definition": "Feeling like something is too much to handle.", "example": "She felt overwhelmed by all her homework."}, {"serial": 200, "word": "Hold Your Horses", "definition": "Wait a moment and be patient.", "example": "Hold your horses, we are not ready to leave yet."}, {"serial": 201, "word": "I smell a rat", "definition": "I think something is wrong or someone is being dishonest.", "example": "The story kept changing, so I smell a rat."}, {"serial": 202, "word": "Amphibian", "definition": "An animal that can live both in water and on land.", "example": "A frog is an amphibian."}, {"serial": 203, "word": "Stars smiling down / Sun smiling down", "definition": "A poetic way of saying the stars or sun shine brightly and happily above.", "example": "We camped outside with the stars smiling down on us."}, {"serial": 204, "word": "Dragging his feet", "definition": "Moving slowly or delaying because he does not want to do something.", "example": "He was dragging his feet about cleaning his room."}, {"serial": 205, "word": "Professional", "definition": "A person who does a job for pay and is skilled at it.", "example": "A professional soccer player practices every day."}, {"serial": 206, "word": "Aqua", "definition": "A light blue-green color, like clear water.", "example": "She wore an aqua shirt to school."}, {"serial": 207, "word": "Encyclopedia", "definition": "A book or set of books with facts about many subjects.", "example": "We looked up volcanoes in the encyclopedia."}, {"serial": 208, "word": "Pollination", "definition": "Moving pollen from one flower to another so plants can make seeds.", "example": "Bees help with pollination when they visit flowers."}, {"serial": 209, "word": "Metamorphism", "definition": "The change of rocks by heat and pressure deep inside Earth.", "example": "Metamorphism can turn limestone into marble."}, {"serial": 210, "word": "Criticized", "definition": "Said what was wrong or bad about someone or something.", "example": "He criticized the movie because it was too slow."}, {"serial": 211, "word": "Contradict", "definition": "To say the opposite of what someone else said.", "example": "Do not contradict your teacher without proof."}];
+const CATS=[{"key": "addition", "name": "Addition", "emoji": "➕", "purpose": "adds another idea", "hint": "adds another idea", "conjunctions": ["and", "also", "too", "moreover", "furthermore", "additionally", "besides", "in addition", "in addition to", "as well as", "along with", "not only … but also"], "items": [["and", "Sankalp practiced piano ____ finished his homework before dinner."], ["and", "Maya packed apples ____ oranges for the picnic."], ["and", "The puppy ran around the yard ____ barked at a butterfly."], ["and", "We rode our bikes to the park ____ played soccer there."], ["and", "Leo read a story ____ drew a picture of the hero."], ["and", "Grandma baked cookies ____ shared them with the neighbors."], ["also", "She plays the piano and ____ sings in the school choir."], ["also", "Sankalp likes math; he ____ enjoys wrestling practice."], ["also", "The library has storybooks. It ____ has computers for students."], ["also", "Aisha brought pencils and ____ a ruler for art class."], ["also", "Dolphins are smart, and they ____ love to jump out of the water."], ["too", "I like ice skating, and my sister likes it ____."], ["too", "Sankalp finished his book, and Maya finished hers ____."], ["too", "We visited the beach on Saturday, and we went swimming ____."], ["too", "Papa likes tea, and Mama likes tea ____."], ["moreover", "The trail is short. ____, it has a beautiful view of the bay."], ["moreover", "Sankalp practiced every day. ____, he asked his teacher for extra songs."], ["moreover", "This backpack is light. ____, it has room for all my books."], ["moreover", "The museum is fun. ____, it teaches us about space."], ["furthermore", "Reading helps you learn new words. ____, it makes stories more fun."], ["furthermore", "The team practiced passing. ____, they learned to cheer for each other."], ["furthermore", "Vegetables give us energy. ____, they help our bodies grow strong."], ["furthermore", "The library is quiet for reading. ____, it stays open after school."], ["additionally", "We need pencils for the test. ____, we need an eraser."], ["additionally", "Sankalp does homework after school. ____, he practices piano for twenty minutes."], ["additionally", "The zoo has lions and giraffes. ____, it has a baby elephant."], ["additionally", "Bring a water bottle. ____, wear comfortable shoes for the hike."], ["besides", "____ soccer, Sankalp enjoys ice skating on Saturdays."], ["besides", "____ being a great singer, Maya plays the violin."], ["besides", "I do not want to go out now. ____, it is raining hard."], ["besides", "____ apples, the orchard grows pears and plums."], ["in addition", "We studied maps in class. ____, we built a model of California."], ["in addition", "Sankalp packed his trumpet. ____, he remembered his music book."], ["in addition", "The park has swings. ____, it has a tall climbing wall."], ["in addition", "She finished her chores. ____, she helped her brother with his."], ["in addition to", "____ homework, Sankalp practices piano every evening."], ["in addition to", "____ singing, he plays drums in School of Rock."], ["in addition to", "____ English, Aisha speaks Hindi at home."], ["in addition to", "____ the beach, we visited the aquarium on our trip."], ["as well as", "Sankalp plays piano ____ trumpet."], ["as well as", "The garden grows tomatoes ____ peppers."], ["as well as", "Maya invited Leo ____ Sofia to her birthday party."], ["as well as", "We saw dolphins ____ sea lions at the coast."], ["along with", "Sankalp went to the park ____ his friends."], ["along with", "Please bring your notebook ____ a pencil."], ["along with", "The teacher, ____ her students, planted a tree."], ["along with", "He packed sandwiches ____ juice boxes for lunch."], ["not only … but also", "Sankalp ____ sings ____ plays the piano."], ["not only … but also", "Maya ____ finished her homework ____ helped her brother."], ["not only … but also", "The puppy ____ ran fast ____ jumped over the fence."]]}, {"key": "contrast", "name": "Contrast", "emoji": "↔️", "purpose": "shows a difference or a surprise", "hint": "shows a difference or surprise", "conjunctions": ["but", "however", "whereas", "while", "yet", "nevertheless", "nonetheless", "still", "instead", "on the other hand", "in contrast", "conversely", "on the contrary"], "items": [["but", "I wanted to play outside, ____ it started to rain."], ["but", "Sankalp was tired, ____ he finished his piano practice."], ["but", "The math problem was hard, ____ Maya solved it."], ["but", "We packed for the beach, ____ the water was too cold for swimming."], ["but", "Leo likes spicy food, ____ his sister does not."], ["but", "The ice was slippery, ____ Sankalp skated carefully."], ["however", "It rained all morning. ____, we still had fun indoors."], ["however", "Sankalp studied hard. ____, the test was still tricky."], ["however", "The puppy is small. ____, it barks very loudly."], ["however", "We left early. ____, traffic made us late."], ["however", "Maya loves singing. ____, she felt nervous before the show."], ["whereas", "Sankalp likes wrestling, ____ his friend prefers soccer."], ["whereas", "Summer days are long, ____ winter days are short."], ["whereas", "Leo reads comics, ____ Aisha reads chapter books."], ["whereas", "The desert is dry, ____ the rainforest is wet."], ["while", "Maya plays piano, ____ her brother plays drums."], ["while", "Some birds fly south in winter, ____ others stay here."], ["while", "Sankalp likes spicy dal, ____ Leo likes plain rice."], ["while", "The north of California is rainy, ____ the south is sunny."], ["yet", "The homework was long, ____ Sankalp finished it happily."], ["yet", "It was cold outside, ____ the children played in the snow."], ["yet", "The book was thick, ____ Maya read it in two days."], ["yet", "He practiced many times, ____ the song was still hard."], ["nevertheless", "The trail was steep. ____, we reached the top."], ["nevertheless", "Sankalp felt nervous. ____, he sang in front of everyone."], ["nevertheless", "It was raining. ____, the soccer game continued."], ["nevertheless", "The puzzle was difficult. ____, Leo did not give up."], ["nonetheless", "The ice rink was crowded. ____, Sankalp practiced his turns."], ["nonetheless", "She was tired after school. ____, she finished her homework."], ["nonetheless", "The wind was strong. ____, the kite flew high."], ["still", "Sankalp practiced a lot; ____, one piano song remained tricky."], ["still", "It snowed all night. ____, school opened in the morning."], ["still", "Maya was nervous; ____, she sang beautifully."], ["still", "The box was heavy. ____, Leo carried it upstairs."], ["instead", "We could not go to the beach, so we visited the aquarium ____."], ["instead", "Sankalp did not watch TV; ____, he read a book."], ["instead", "It rained, so we played board games ____."], ["instead", "Maya did not ride the bus. ____, she walked with her friends."], ["on the other hand", "Living in the city is exciting. ____, the countryside is quiet and peaceful."], ["on the other hand", "Soccer is fast and tiring. ____, chess is slow and calm."], ["on the other hand", "Sankalp loves summer for swimming. ____, winter is great for ice skating."], ["in contrast", "The desert gets very little rain. ____, the rainforest gets rain almost every day."], ["in contrast", "Leo is tall and quiet. ____, his brother is short and talkative."], ["in contrast", "Summer in Fremont is warm. ____, winter mornings can be chilly."], ["conversely", "When water freezes, it becomes ice. ____, when ice melts, it becomes water."], ["conversely", "Plants take in carbon dioxide. ____, animals breathe it out."], ["conversely", "Sankalp finds math easy. ____, spelling takes him more practice."], ["on the contrary", "Sankalp is not lazy. ____, he works very hard every day."], ["on the contrary", "The test was not easy. ____, it was the hardest one this year."], ["on the contrary", "Maya does not dislike reading. ____, she reads every night."]]}, {"key": "reason", "name": "Reason / Cause", "emoji": "💡", "purpose": "shows the reason why", "hint": "shows the reason why", "conjunctions": ["because", "since", "as", "for", "because of", "due to", "owing to", "on account of", "given that", "now that", "considering that"], "items": [["because", "Sankalp wore a jacket ____ it was cold outside."], ["because", "We stayed indoors ____ it was raining."], ["because", "Maya smiled ____ she won the spelling bee."], ["because", "The plants grew tall ____ they got plenty of sunlight."], ["because", "Leo was late ____ his bus broke down."], ["because", "I like ice skating ____ it feels like flying."], ["because", "Sankalp practiced piano ____ he wanted to play the song well."], ["because", "The puppy hid under the bed ____ thunder scared it."], ["since", "____ you finished your homework, you may play outside."], ["since", "____ it is Saturday, we can visit the park."], ["since", "____ Maya practiced hard, she played the song perfectly."], ["since", "____ the library was closed, we read at home."], ["since", "____ Sankalp loves space, he reads books about planets."], ["since", "____ everyone is ready, let us start the game."], ["as", "____ it was getting dark, we turned on the lights."], ["as", "____ Sankalp was hungry, he ate an apple."], ["as", "____ the road was icy, Papa drove slowly."], ["as", "____ Maya knew the answer, she raised her hand."], ["as", "____ we had no milk, we drank juice with breakfast."], ["for", "Sankalp rested, ____ he was very tired."], ["for", "We cheered loudly, ____ our team had won."], ["for", "Maya brought an umbrella, ____ dark clouds filled the sky."], ["for", "Leo studied hard, ____ he wanted good grades."], ["because of", "The game was canceled ____ the rain."], ["because of", "Sankalp smiled ____ the good news."], ["because of", "We arrived late ____ heavy traffic."], ["because of", "The flowers bloomed ____ the warm spring weather."], ["because of", "Leo could not skate ____ his sore ankle."], ["due to", "The flight was delayed ____ fog."], ["due to", "School closed early ____ the storm."], ["due to", "Sankalp's success was ____ his hard practice."], ["due to", "The road was closed ____ flooding."], ["due to", "Maya missed practice ____ a cold."], ["owing to", "____ the heavy rain, the picnic moved indoors."], ["owing to", "The match was postponed ____ the wet ground."], ["owing to", "____ his hard work, Sankalp improved at piano."], ["on account of", "We stayed home ____ the storm."], ["on account of", "____ her kind heart, Maya helps everyone."], ["on account of", "The store closed early ____ the holiday."], ["given that", "____ it is raining, we should take umbrellas."], ["given that", "____ Sankalp practiced daily, he was ready for the recital."], ["given that", "____ the test is tomorrow, let us review tonight."], ["given that", "____ you love animals, you will enjoy the zoo."], ["now that", "____ you finished dinner, you can have dessert."], ["now that", "____ Sankalp learned to skate, he joins us every Saturday."], ["now that", "____ the rain stopped, we can play outside."], ["now that", "____ Maya knows the song, she sings it confidently."], ["considering that", "____ he is only nine, Sankalp plays piano very well."], ["considering that", "____ it was her first race, Maya ran wonderfully."], ["considering that", "____ the book is long, Leo finished it quickly."]]}, {"key": "result", "name": "Result / Consequence", "emoji": "➡️", "purpose": "shows what happened as a result", "hint": "shows the result of something", "conjunctions": ["so", "therefore", "thus", "hence", "consequently", "accordingly", "as a result", "for this reason", "that is why"], "items": [["so", "It was raining, ____ we stayed inside."], ["so", "Sankalp practiced daily, ____ he improved quickly."], ["so", "Maya was hungry, ____ she ate a sandwich."], ["so", "The ice was smooth, ____ skating felt easy."], ["so", "Leo forgot his pencil, ____ he borrowed one."], ["so", "We finished homework early, ____ we played outside."], ["so", "The puppy was sleepy, ____ it curled up in its bed."], ["so", "Papa drove carefully, ____ we arrived safely."], ["therefore", "Sankalp studied hard. ____, he did well on the test."], ["therefore", "It snowed all night. ____, school started late."], ["therefore", "Maya practiced singing daily. ____, her voice grew stronger."], ["therefore", "The bridge was closed. ____, we took another road."], ["therefore", "Plants need sunlight. ____, we placed them near the window."], ["therefore", "Leo saved his money. ____, he could buy the book."], ["therefore", "The team worked together. ____, they won the match."], ["thus", "Sankalp read every day. ____, his vocabulary grew."], ["thus", "The sun warmed the ice. ____, the pond melted."], ["thus", "Maya spoke clearly. ____, everyone understood her."], ["thus", "We planted seeds and watered them. ____, sprouts appeared."], ["thus", "Leo practiced wrestling moves. ____, he became stronger."], ["thus", "The library added new books. ____, more students visited."], ["hence", "Sankalp loves music; ____, he joined School of Rock."], ["hence", "It was very late; ____, we went to bed."], ["hence", "Maya finished early; ____, she helped her friend."], ["hence", "The road was icy; ____, Papa drove slowly."], ["hence", "Leo wanted to learn about space; ____, he joined the science club."], ["consequently", "Sankalp forgot his umbrella. ____, he got wet in the rain."], ["consequently", "The team did not practice. ____, they lost the game."], ["consequently", "Maya stayed up late. ____, she felt sleepy in class."], ["consequently", "We missed the bus. ____, we walked to school."], ["consequently", "The puppy chewed the shoe. ____, Papa hid all the shoes."], ["consequently", "Leo read the instructions carefully. ____, he built the model correctly."], ["accordingly", "Sankalp promised to help. ____, he arrived early."], ["accordingly", "The weather turned cold. ____, we wore warm jackets."], ["accordingly", "Maya wanted better grades. ____, she studied every evening."], ["accordingly", "The rules changed. ____, we updated our game."], ["as a result", "Sankalp practiced piano daily. ____, he played the recital song beautifully."], ["as a result", "It rained for a week. ____, the garden grew green."], ["as a result", "Maya saved her allowance. ____, she bought a new book."], ["as a result", "Leo exercised every morning. ____, he felt stronger."], ["as a result", "We recycled cans and bottles. ____, our park stayed clean."], ["as a result", "Sankalp read before bed. ____, he learned many new words."], ["for this reason", "Sankalp loves animals. ____, he wants to visit the zoo."], ["for this reason", "The ice rink is crowded on weekends. ____, we go early."], ["for this reason", "Maya enjoys singing. ____, she joined the choir."], ["for this reason", "Reading builds vocabulary. ____, Sankalp reads daily."], ["that is why", "Sankalp practiced hard; ____ he won the match."], ["that is why", "Maya loves books; ____ she visits the library often."], ["that is why", "It rained all day; ____ the ground is wet."], ["that is why", "Leo trains every week; ____ he is getting stronger."]]}, {"key": "choice", "name": "Choice / Alternative", "emoji": "🔀", "purpose": "shows a choice between things", "hint": "shows a choice", "conjunctions": ["or", "either … or", "neither … nor", "otherwise", "alternatively", "or else", "rather than", "whether … or"], "items": [["or", "Would you like apples ____ oranges?"], ["or", "Sankalp can play piano ____ trumpet after school."], ["or", "We can walk to the park ____ ride our bikes."], ["or", "Is the puppy sleeping ____ playing?"], ["or", "Maya will read a story ____ draw a picture."], ["or", "Do you want tea ____ juice?"], ["or", "Leo can join soccer ____ wrestling this season."], ["or", "We may visit the beach ____ the mountains this weekend."], ["or", "Should we start now ____ wait for Papa?"], ["either … or", "Sankalp can ____ play piano ____ sing a song."], ["either … or", "Maya will ____ read ____ draw during free time."], ["either … or", "We can ____ walk ____ ride bikes to school."], ["either … or", "Leo wants ____ apples ____ grapes for lunch."], ["either … or", "You may ____ sit here ____ stand by the window."], ["either … or", "Sankalp will ____ practice wrestling ____ go ice skating today."], ["either … or", "Papa will ____ cook dal ____ order pizza tonight."], ["either … or", "Aisha can ____ join choir ____ join art club."], ["neither … nor", "Sankalp likes ____ spinach ____ bitter gourd."], ["neither … nor", "Maya could ____ sing ____ dance because her throat hurt."], ["neither … nor", "Leo brought ____ a pencil ____ an eraser."], ["neither … nor", "The puppy wanted ____ food ____ water; it just wanted to sleep."], ["neither … nor", "We saw ____ lions ____ tigers at the small zoo."], ["neither … nor", "Aisha speaks ____ French ____ Spanish; she speaks Hindi and English."], ["neither … nor", "Sankalp forgot ____ his book ____ his notebook."], ["otherwise", "Finish your homework; ____, you cannot play outside."], ["otherwise", "Hurry up, ____ we will miss the bus."], ["otherwise", "Wear a jacket, ____ you will feel cold."], ["otherwise", "Practice piano daily; ____, the song will stay hard."], ["otherwise", "Drink water, ____ you may feel thirsty during the game."], ["otherwise", "Listen carefully, ____ you might miss the instructions."], ["otherwise", "Save your money; ____, you cannot buy the book."], ["alternatively", "We can walk to the park. ____, we can ride our bikes."], ["alternatively", "Sankalp can practice piano now. ____, he can practice after dinner."], ["alternatively", "Maya may read a story. ____, she may draw a picture."], ["alternatively", "We could visit the beach. ____, we could explore the mountains."], ["alternatively", "Leo can join soccer. ____, he can try wrestling."], ["or else", "Eat your vegetables, ____ you will not get dessert."], ["or else", "Hurry, ____ we will be late for school."], ["or else", "Study hard, ____ the test will feel difficult."], ["or else", "Put on sunscreen, ____ you may get sunburned."], ["or else", "Finish your chores, ____ you cannot watch the show."], ["rather than", "Sankalp walked to school ____ taking the bus."], ["rather than", "Maya chose reading ____ watching TV."], ["rather than", "Leo practiced piano ____ playing video games."], ["rather than", "We ate at home ____ going to a restaurant."], ["rather than", "Aisha spoke kindly ____ shouting."], ["whether … or", "Sankalp cannot decide ____ to play piano ____ trumpet."], ["whether … or", "Maya asked ____ we wanted tea ____ juice."], ["whether … or", "Leo wondered ____ to join soccer ____ wrestling."], ["whether … or", "Papa asked ____ we preferred the beach ____ the mountains."]]}, {"key": "condition", "name": "Condition", "emoji": "☂️", "purpose": "shows something that must happen first", "hint": "shows a condition — something that must happen first", "conjunctions": ["if", "unless", "even if", "only if", "as long as", "provided that", "providing that", "in case", "assuming that", "on condition that"], "items": [["if", "____ it rains tomorrow, we will stay inside."], ["if", "Sankalp will practice piano ____ he finishes homework early."], ["if", "____ you study hard, you will do well."], ["if", "Maya will sing ____ the teacher asks her."], ["if", "____ we leave now, we will reach on time."], ["if", "Leo can play outside ____ he cleans his room."], ["if", "____ the ice is smooth, skating is fun."], ["if", "Aisha will help ____ you ask politely."], ["if", "____ Sankalp practices daily, he will master the song."], ["unless", "We will not go outside ____ the rain stops."], ["unless", "Sankalp cannot play ____ he finishes homework."], ["unless", "Maya will miss the bus ____ she hurries."], ["unless", "Leo will not improve ____ he practices."], ["unless", "We cannot start ____ everyone is ready."], ["unless", "Aisha will feel cold ____ she wears a jacket."], ["unless", "The plant will wilt ____ we water it."], ["even if", "____ it rains, Sankalp will still go to wrestling practice."], ["even if", "Maya will sing ____ she feels nervous."], ["even if", "____ the problem is hard, Leo will try his best."], ["even if", "We will visit Grandma ____ traffic is slow."], ["even if", "____ Sankalp is tired, he finishes his homework."], ["even if", "Aisha will help ____ she is busy."], ["only if", "Sankalp can play outside ____ he finishes homework first."], ["only if", "Maya will join the trip ____ her parents agree."], ["only if", "Leo can buy the book ____ he saves enough money."], ["only if", "We will start the game ____ everyone is ready."], ["only if", "Aisha can skate ____ she wears a helmet."], ["as long as", "Sankalp can play ____ he finishes his homework."], ["as long as", "You may use the tablet ____ you finish reading first."], ["as long as", "We will stay at the park ____ it does not rain."], ["as long as", "Leo can borrow my pencil ____ he returns it."], ["as long as", "Maya can read in bed ____ she turns off the light by nine."], ["provided that", "Sankalp may play outside ____ he finishes homework."], ["provided that", "Maya can join choir ____ she attends practice."], ["provided that", "Leo will win ____ he trains hard."], ["provided that", "We can go to the beach ____ the weather is sunny."], ["provided that", "Aisha may borrow the book ____ she returns it tomorrow."], ["providing that", "Sankalp can skate ____ he wears a helmet."], ["providing that", "Maya may stay late ____ her parents agree."], ["providing that", "Leo can use the computer ____ he finishes reading."], ["in case", "Take an umbrella ____ it rains."], ["in case", "Sankalp packed extra socks ____ his feet got wet."], ["in case", "Maya brought a snack ____ she got hungry."], ["in case", "Leo wrote the address down ____ he forgot it."], ["in case", "Papa kept a flashlight ____ the power went out."], ["assuming that", "____ Sankalp practices daily, he will play beautifully."], ["assuming that", "____ the weather stays sunny, we will picnic tomorrow."], ["assuming that", "____ Maya studies hard, she will pass the test."], ["on condition that", "Sankalp may play outside ____ he finishes homework first."], ["on condition that", "Maya can borrow the book ____ she returns it on Monday."]]}, {"key": "time", "name": "Time", "emoji": "⏰", "purpose": "shows when something happens", "hint": "shows when something happens", "conjunctions": ["when", "whenever", "while", "before", "after", "until", "till", "since", "once", "as soon as", "as long as", "by the time", "meanwhile", "eventually", "subsequently"], "items": [["when", "Sankalp smiles ____ he plays piano."], ["when", "____ the bell rang, students went to class."], ["when", "Maya sings ____ she feels happy."], ["when", "Leo cheered ____ his team scored."], ["when", "We will eat ____ Papa comes home."], ["whenever", "____ Sankalp hears music, he starts singing."], ["whenever", "Maya reads ____ she has free time."], ["whenever", "____ it rains, the garden looks fresh."], ["whenever", "Leo practices wrestling ____ he visits the gym."], ["while", "Sankalp sang ____ Maya played piano."], ["while", "____ we were skating, snow began to fall."], ["while", "Leo read a book ____ waiting for the bus."], ["while", "Aisha drew pictures ____ listening to music."], ["before", "Wash your hands ____ you eat lunch."], ["before", "Sankalp practices piano ____ dinner."], ["before", "Maya packed her bag ____ leaving for school."], ["before", "We stretched ____ the wrestling match began."], ["after", "Sankalp played outside ____ finishing homework."], ["after", "____ the rain stopped, we went to the park."], ["after", "Maya felt proud ____ singing on stage."], ["after", "Leo drank water ____ running the race."], ["until", "Sankalp practiced ____ he could play the song perfectly.", "till"], ["until", "We waited ____ the bus arrived.", "till"], ["until", "Maya read ____ bedtime.", "till"], ["until", "Leo skated ____ the rink closed.", "till"], ["till", "Sankalp studied ____ dinner was ready.", "until"], ["till", "We played ____ the sun went down.", "until"], ["till", "Aisha waited ____ her friend arrived.", "until"], ["since", "Sankalp has played piano ____ he was six years old."], ["since", "Maya has loved singing ____ childhood."], ["since", "Leo has practiced wrestling ____ last year."], ["once", "____ Sankalp finished homework, he went outside."], ["once", "Maya smiled ____ she saw the puppy."], ["once", "____ you learn the song, singing feels easy."], ["as soon as", "Sankalp called Mama ____ he reached school."], ["as soon as", "____ the bell rang, students lined up."], ["as soon as", "Maya will start ____ she is ready."], ["as soon as", "Leo cheered ____ his team won."], ["as long as", "You may read ____ you like."], ["as long as", "Take ____ you need to finish the puzzle."], ["by the time", "____ Sankalp reached school, the bell had rung."], ["by the time", "____ Maya finished the book, it was bedtime."], ["meanwhile", "Sankalp practiced piano. ____, Maya sang in the next room."], ["meanwhile", "Papa cooked dinner. ____, Mama set the table."], ["eventually", "Sankalp practiced daily and ____ mastered the song."], ["eventually", "The rain stopped, and ____ the sun came out."], ["eventually", "Leo kept trying and ____ solved the puzzle."], ["subsequently", "Sankalp joined School of Rock and ____ performed on stage."], ["subsequently", "Maya learned piano; ____, she joined the choir."], ["subsequently", "Leo trained hard and ____ won the match."]]}, {"key": "place", "name": "Place", "emoji": "📍", "purpose": "shows where something happens", "hint": "shows where something happens", "conjunctions": ["where", "wherever", "anywhere that", "everywhere that"], "items": [["where", "This is the park ____ Sankalp plays soccer."], ["where", "Maya knows a shop ____ they sell fresh bread."], ["where", "The library is a place ____ students read quietly."], ["where", "Sankalp remembers the beach ____ we built sandcastles."], ["where", "This is the rink ____ he practices ice skating."], ["where", "Aisha showed me the garden ____ roses grow."], ["where", "Leo found the spot ____ the puppy hid."], ["where", "The museum is ____ we learned about dinosaurs."], ["where", "Sankalp loves the stage ____ he sings with his band."], ["where", "This is the classroom ____ Ms. Wong teaches."], ["where", "Maya visited the farm ____ cows graze."], ["where", "We found a bench ____ we could rest."], ["where", "The kitchen is ____ Papa cooks dal."], ["where", "Sankalp knows ____ the library books are kept."], ["where", "Leo asked ____ the wrestling gym is."], ["where", "Aisha wonders ____ the rainbow ends."], ["wherever", "Sankalp sings ____ he goes."], ["wherever", "Maya carries a book ____ she travels."], ["wherever", "The puppy follows Leo ____ he walks."], ["wherever", "Aisha smiles ____ she meets friends."], ["wherever", "Sankalp practices rhythm ____ he hears music."], ["wherever", "We plant flowers ____ sunlight reaches."], ["wherever", "Leo finds adventure ____ he explores."], ["wherever", "Maya helps ____ help is needed."], ["wherever", "Sankalp feels happy ____ his family is."], ["wherever", "The cat sleeps ____ it finds a sunny spot."], ["wherever", "Aisha reads ____ she finds a quiet corner."], ["wherever", "We will follow the trail ____ it leads."], ["wherever", "Sankalp brings his trumpet ____ the band performs."], ["wherever", "Maya dances ____ music plays."], ["anywhere that", "Sankalp can practice ____ it is quiet."], ["anywhere that", "Maya reads ____ she finds a cozy chair."], ["anywhere that", "Leo plays soccer ____ there is open grass."], ["anywhere that", "Aisha sings ____ people listen kindly."], ["anywhere that", "The puppy naps ____ it feels safe."], ["anywhere that", "Sankalp studies ____ the light is bright."], ["anywhere that", "We can picnic ____ trees give shade."], ["anywhere that", "Maya draws ____ she finds paper."], ["anywhere that", "Leo skates ____ the ice is smooth."], ["anywhere that", "Aisha plants seeds ____ soil is soft."], ["everywhere that", "Flowers bloomed ____ we looked."], ["everywhere that", "Sankalp heard music ____ he went."], ["everywhere that", "Maya found books ____ she searched in the library."], ["everywhere that", "Snow covered the ground ____ we walked."], ["everywhere that", "Leo saw birds ____ trees grew."], ["everywhere that", "Aisha spread kindness ____ she visited."], ["everywhere that", "Stars sparkled ____ the sky was clear."], ["everywhere that", "Sankalp practiced ____ a piano stood."], ["everywhere that", "Maya smiled ____ friends gathered."], ["everywhere that", "We found shells ____ waves touched the sand."]]}, {"key": "concession", "name": "Concession", "emoji": "🎢", "purpose": "shows a surprise — it happened anyway", "hint": "shows a surprise — something happened anyway", "conjunctions": ["although", "though", "even though", "despite", "in spite of", "regardless of", "even so", "notwithstanding", "despite the fact that", "in spite of the fact that"], "items": [["although", "____ it was raining, Sankalp went to wrestling practice.", "though|even though"], ["although", "Maya sang beautifully ____ she felt nervous.", "though|even though"], ["although", "____ the book was long, Leo finished it.", "though|even though"], ["although", "Sankalp practiced piano ____ he was tired.", "though|even though"], ["although", "____ the ice was slippery, Aisha skated carefully.", "though|even though"], ["although", "We played outside ____ it was cold.", "though|even though"], ["although", "____ Maya is young, she sings like a star.", "though|even though"], ["although", "Leo solved the puzzle ____ it was difficult.", "though|even though"], ["though", "____ Sankalp was tired, he finished his homework.", "although|even though"], ["though", "Maya smiled ____ she lost the game.", "although|even though"], ["though", "____ it snowed, school remained open.", "although|even though"], ["though", "Leo kept trying ____ the problem was hard.", "although|even though"], ["though", "____ Aisha felt shy, she sang on stage.", "although|even though"], ["though", "We enjoyed the trip ____ traffic was slow.", "although|even though"], ["even though", "____ Sankalp practiced hard, one song stayed tricky.", "although|though"], ["even though", "Maya won the race ____ she started last.", "although|though"], ["even though", "____ it was late, Leo finished reading.", "although|though"], ["even though", "Aisha skated well ____ the rink was crowded.", "although|though"], ["even though", "____ the test was difficult, Sankalp did his best.", "although|though"], ["even though", "We visited the beach ____ clouds covered the sky.", "although|though"], ["even though", "____ Maya felt nervous, she performed proudly.", "although|though"], ["despite", "____ the rain, Sankalp went to practice.", "in spite of"], ["despite", "Maya sang ____ her nervousness.", "in spite of"], ["despite", "____ being tired, Leo finished his homework.", "in spite of"], ["despite", "Aisha smiled ____ losing the game.", "in spite of"], ["despite", "____ the cold weather, we played outside.", "in spite of"], ["despite", "Sankalp improved ____ many challenges.", "in spite of"], ["despite", "Leo won ____ starting last.", "in spite of"], ["in spite of", "____ the rain, the match continued.", "despite"], ["in spite of", "Maya performed ____ her shyness.", "despite"], ["in spite of", "____ being small, the puppy barked loudly.", "despite"], ["in spite of", "Sankalp finished ____ the difficult questions.", "despite"], ["in spite of", "Aisha skated ____ the crowded rink.", "despite"], ["in spite of", "Leo smiled ____ his sore ankle.", "despite"], ["regardless of", "Sankalp practices ____ the weather."], ["regardless of", "Maya helps her friends ____ their mistakes."], ["regardless of", "Leo trains ____ how tired he feels."], ["regardless of", "Aisha reads ____ the noise around her."], ["even so", "Sankalp was tired. ____, he practiced piano."], ["even so", "It rained heavily. ____, we enjoyed the day."], ["even so", "Maya felt nervous. ____, she sang beautifully."], ["even so", "The puzzle was hard. ____, Leo solved it."], ["notwithstanding", "____ the rain, Sankalp attended practice."], ["notwithstanding", "Maya performed well ____ her nervousness."], ["despite the fact that", "Sankalp smiled ____ he lost the game."], ["despite the fact that", "____ it was raining, we played outside."], ["despite the fact that", "Maya sang ____ she felt shy."], ["in spite of the fact that", "Leo finished ____ the homework was long."], ["in spite of the fact that", "____ Sankalp was tired, he practiced piano."], ["in spite of the fact that", "Aisha won ____ she started last."]]}, {"key": "purpose", "name": "Purpose", "emoji": "🎯", "purpose": "shows the goal — why someone does it", "hint": "shows the goal or purpose", "conjunctions": ["so that", "in order that", "in order to", "so as to", "for the purpose of", "lest"], "items": [["so that", "Sankalp practiced daily ____ he could play the song well."], ["so that", "Maya spoke clearly ____ everyone could understand."], ["so that", "Leo wore a helmet ____ he would stay safe."], ["so that", "Aisha saved money ____ she could buy a book."], ["so that", "We left early ____ we would reach on time."], ["so that", "Sankalp read daily ____ his vocabulary would grow."], ["so that", "Papa drove slowly ____ we would arrive safely."], ["so that", "Maya studied hard ____ she could pass the test."], ["so that", "Leo stretched ____ his muscles would not hurt."], ["so that", "Aisha whispered ____ the baby would not wake."], ["so that", "Sankalp wrote notes ____ he would remember."], ["so that", "We planted trees ____ birds would have homes."], ["in order that", "Sankalp practiced ____ he might perform well."], ["in order that", "Maya studied ____ she might succeed."], ["in order that", "Leo trained ____ he might win."], ["in order that", "Aisha saved ____ she might buy a gift."], ["in order that", "We left early ____ we might arrive on time."], ["in order that", "Sankalp read ____ he might learn new words."], ["in order to", "Sankalp practiced piano ____ improve his playing."], ["in order to", "Maya studied hard ____ pass the test."], ["in order to", "Leo ran daily ____ become stronger."], ["in order to", "Aisha saved money ____ buy a book."], ["in order to", "We recycled ____ keep the park clean."], ["in order to", "Sankalp read ____ learn new words."], ["in order to", "Papa woke early ____ cook breakfast."], ["in order to", "Maya sang softly ____ calm the baby."], ["in order to", "Leo wore gloves ____ protect his hands."], ["in order to", "Aisha wrote neatly ____ help her teacher read."], ["in order to", "Sankalp stretched ____ avoid injury."], ["in order to", "We planted flowers ____ attract butterflies."], ["so as to", "Sankalp whispered ____ avoid waking the baby."], ["so as to", "Maya studied ____ succeed in the test."], ["so as to", "Leo trained daily ____ become a better wrestler."], ["so as to", "Aisha saved money ____ buy a gift."], ["so as to", "We left early ____ reach on time."], ["so as to", "Sankalp practiced ____ master the song."], ["so as to", "Papa drove slowly ____ stay safe."], ["so as to", "Maya read daily ____ learn new words."], ["for the purpose of", "Sankalp joined the club ____ learning music."], ["for the purpose of", "Maya saved money ____ buying a book."], ["for the purpose of", "Leo trained ____ winning the match."], ["for the purpose of", "Aisha read ____ improving her vocabulary."], ["for the purpose of", "We planted trees ____ helping nature."], ["for the purpose of", "Sankalp practiced ____ performing on stage."], ["lest", "Hold the rail ____ you slip on the ice."], ["lest", "Sankalp studied hard ____ he fail the test."], ["lest", "Maya whispered ____ she wake the baby."], ["lest", "Leo wore a helmet ____ he get hurt."], ["lest", "Aisha hurried ____ she miss the bus."], ["lest", "Papa drove slowly ____ we have an accident."]]}, {"key": "comparison", "name": "Comparison / Similarity", "emoji": "⚖️", "purpose": "compares two things", "hint": "compares two things", "conjunctions": ["as", "like", "unlike", "than", "as … as", "just as", "as if", "as though", "similarly", "likewise", "in the same way"], "items": [["as", "Sankalp sings ____ his teacher taught him."], ["as", "Do ____ I do, and clap on the beat."], ["as", "Maya danced ____ the music played."], ["as", "Aisha writes ____ her sister does."], ["as", "Sankalp practiced ____ Papa advised."], ["like", "Sankalp sings ____ a rock star."], ["like", "Maya swims ____ a fish."], ["like", "Leo runs ____ the wind."], ["like", "Aisha dances ____ a butterfly."], ["like", "The puppy follows Sankalp ____ a shadow."], ["like", "Snow sparkles ____ diamonds in sunlight."], ["unlike", "____ Leo, Sankalp loves spicy food."], ["unlike", "____ summer, winter days are short."], ["unlike", "Maya, ____ her brother, enjoys reading."], ["unlike", "____ cats, most dogs love to swim."], ["unlike", "____ the desert, the rainforest is wet."], ["than", "Sankalp is taller ____ his cousin."], ["than", "Maya sings louder ____ Leo."], ["than", "This book is longer ____ that one."], ["than", "Ice skating is faster ____ walking."], ["than", "Leo runs faster ____ Aisha."], ["than", "Summer is warmer ____ winter."], ["as … as", "Sankalp is ____ brave ____ a lion."], ["as … as", "Maya sings ____ sweetly ____ a bird."], ["as … as", "Leo is ____ strong ____ an ox."], ["as … as", "Aisha runs ____ fast ____ the wind."], ["as … as", "The ice is ____ smooth ____ glass."], ["as … as", "Sankalp practices ____ hard ____ Maya."], ["just as", "____ Sankalp loves piano, Maya loves singing."], ["just as", "Leo trains hard, ____ his coach taught him."], ["just as", "____ birds fly south, butterflies migrate too."], ["just as", "Aisha reads daily, ____ her sister does."], ["as if", "Sankalp sang ____ he were a rock star.", "as though"], ["as if", "Maya smiled ____ she had won a prize.", "as though"], ["as if", "Leo ran ____ the wind pushed him.", "as though"], ["as if", "Aisha danced ____ nobody was watching.", "as though"], ["as if", "The puppy barked ____ it saw a stranger.", "as though"], ["as though", "Sankalp played ____ he owned the stage.", "as if"], ["as though", "Maya spoke ____ she knew a secret.", "as if"], ["as though", "Leo skated ____ the ice were magic.", "as if"], ["as though", "Aisha laughed ____ she heard a funny joke.", "as if"], ["similarly", "Sankalp practices piano daily. ____, Maya practices singing."], ["similarly", "Leo trains for wrestling. ____, Aisha trains for skating."], ["similarly", "Plants need water to grow. ____, animals need water to live."], ["likewise", "Maya loves reading. ____, Sankalp enjoys stories."], ["likewise", "Leo helps his friends. ____, Aisha helps hers."], ["likewise", "Sankalp saved his money. ____, Maya saved hers."], ["in the same way", "Sankalp learns by practicing. ____, Maya improves by singing daily."], ["in the same way", "Leo trains his body with exercise. ____, Aisha trains her mind with reading."], ["in the same way", "Birds build nests carefully. ____, bees build hives."]]}, {"key": "examples", "name": "Examples", "emoji": "🧩", "purpose": "gives an example", "hint": "gives an example", "conjunctions": ["for example", "for instance", "such as", "including", "particularly", "especially", "namely", "to illustrate"], "items": [["for example", "Sankalp loves music. ____, he plays piano and sings.", "for instance"], ["for example", "Many fruits are sweet. ____, mangoes taste delicious.", "for instance"], ["for example", "Exercise keeps us healthy. ____, wrestling builds strength.", "for instance"], ["for example", "California has famous places. ____, San Francisco has the Golden Gate Bridge.", "for instance"], ["for example", "Maya enjoys reading. ____, she finished two books this week.", "for instance"], ["for example", "Animals help people. ____, dogs guide those who cannot see.", "for instance"], ["for example", "Sankalp practices daily. ____, he played piano this morning.", "for instance"], ["for example", "Vegetables are nutritious. ____, spinach has iron.", "for instance"], ["for example", "Leo loves sports. ____, he joined wrestling.", "for instance"], ["for instance", "Sankalp is musical. ____, he sings in School of Rock.", "for example"], ["for instance", "Many birds migrate. ____, geese fly south in winter.", "for example"], ["for instance", "Reading builds vocabulary. ____, Sankalp learned the word climate today.", "for example"], ["for instance", "Maya is kind. ____, she helps classmates daily.", "for example"], ["for instance", "Planets orbit the sun. ____, Earth takes one year.", "for example"], ["for instance", "Leo is athletic. ____, he wrestles and skates.", "for example"], ["for instance", "Fruits give vitamins. ____, oranges have vitamin C.", "for example"], ["for instance", "Aisha loves art. ____, she draws every evening.", "for example"], ["such as", "Sankalp plays instruments ____ piano and trumpet."], ["such as", "Maya loves fruits ____ apples and mangoes."], ["such as", "Leo enjoys sports ____ wrestling and soccer."], ["such as", "Aisha reads books ____ stories about space."], ["such as", "Animals ____ dolphins live in the ocean."], ["such as", "Sankalp practices skills ____ singing and skating."], ["such as", "Vegetables ____ carrots help our eyes."], ["such as", "Maya visits places ____ libraries and museums."], ["such as", "Leo collects things ____ stamps and coins."], ["including", "Sankalp packed many items, ____ his trumpet and music book."], ["including", "Maya invited friends, ____ Leo and Aisha."], ["including", "The zoo has many animals, ____ lions and giraffes."], ["including", "Sankalp studies subjects, ____ math and science."], ["including", "Aisha bought fruits, ____ apples and bananas."], ["including", "Leo practiced moves, ____ throws and holds."], ["particularly", "Sankalp loves music, ____ piano.", "especially"], ["particularly", "Maya enjoys fruits, ____ mangoes.", "especially"], ["particularly", "Leo likes sports, ____ wrestling.", "especially"], ["particularly", "Aisha loves reading, ____ space stories.", "especially"], ["particularly", "Sankalp enjoys winter, ____ ice skating.", "especially"], ["especially", "Maya loves animals, ____ puppies.", "particularly"], ["especially", "Sankalp enjoys singing, ____ rock songs.", "particularly"], ["especially", "Leo likes vegetables, ____ carrots.", "particularly"], ["especially", "Aisha loves colors, ____ purple.", "particularly"], ["especially", "Sankalp practices hard, ____ before a performance.", "particularly"], ["namely", "Sankalp plays two instruments, ____ piano and trumpet."], ["namely", "Maya has one favorite fruit, ____ mango."], ["namely", "Leo joined one sport, ____ wrestling."], ["namely", "Aisha loves one subject most, ____ science."], ["to illustrate", "Sankalp is hardworking. ____, he practices piano daily."], ["to illustrate", "Maya is kind. ____, she helps everyone."], ["to illustrate", "Leo is athletic. ____, he wrestles every week."], ["to illustrate", "Reading helps vocabulary. ____, Sankalp learned ten new words."]]}, {"key": "explanation", "name": "Explanation / Clarification", "emoji": "🗣️", "purpose": "explains the idea in clearer words", "hint": "explains the idea in clearer words", "conjunctions": ["in other words", "that is", "that is to say", "to clarify", "specifically", "more precisely", "simply put"], "items": [["in other words", "Sankalp is diligent. ____, he works hard every day."], ["in other words", "The test was challenging. ____, it was difficult."], ["in other words", "Maya is generous. ____, she shares with others."], ["in other words", "Leo is athletic. ____, he is good at sports."], ["in other words", "Aisha is curious. ____, she asks many questions."], ["in other words", "The puppy is tiny. ____, it is very small."], ["in other words", "Sankalp mastered the song. ____, he learned it perfectly."], ["in other words", "Maya is punctual. ____, she always arrives on time."], ["in other words", "Leo is brave. ____, he is not afraid."], ["in other words", "Aisha is creative. ____, she makes new ideas."], ["that is", "A dolphin is a mammal, ____, an animal that feeds milk to its babies."], ["that is", "Maya is a vocalist, ____, a singer."], ["that is", "Leo practices wrestling, ____, a sport with holds and throws."], ["that is", "Aisha studies astronomy, ____, the science of stars and planets."], ["that is", "Sankalp is bilingual, ____, he speaks two languages."], ["that is", "The store is nearby, ____, close to our home."], ["that is", "Maya is exhausted, ____, very tired."], ["that is", "Leo is famished, ____, very hungry."], ["that is to say", "Sankalp is diligent, ____, hardworking."], ["that is to say", "Maya is generous, ____, kind and sharing."], ["that is to say", "Leo is athletic, ____, strong and sporty."], ["that is to say", "Aisha is curious, ____, eager to learn."], ["that is to say", "The puppy is tiny, ____, very small."], ["that is to say", "Sankalp is musical, ____, talented in music."], ["that is to say", "Maya is punctual, ____, always on time."], ["to clarify", "____, Sankalp practices piano every day, not just on weekends."], ["to clarify", "____, Maya sings in a band at School of Rock."], ["to clarify", "____, Leo wrestles on Mondays."], ["to clarify", "____, Aisha skates on Saturdays."], ["to clarify", "____, the test is tomorrow, not today."], ["to clarify", "____, we leave at eight in the morning."], ["specifically", "Sankalp loves music, ____ piano and singing."], ["specifically", "Maya enjoys reading, ____ space stories."], ["specifically", "Leo trains every week, ____ on Mondays and Wednesdays."], ["specifically", "Aisha loves art, ____ drawing animals."], ["specifically", "Sankalp practices daily, ____ in the evening."], ["specifically", "Maya helps friends, ____ with homework."], ["specifically", "Leo trains hard, ____ on Mondays."], ["more precisely", "Sankalp plays an instrument, ____ the piano."], ["more precisely", "Maya loves fruit, ____ mangoes."], ["more precisely", "Leo joined a sport, ____ wrestling."], ["more precisely", "Aisha studies science, ____ astronomy."], ["more precisely", "Sankalp sings in a group, ____ a rock band."], ["more precisely", "Maya reads books, ____ chapter books."], ["simply put", "____, Sankalp works hard and succeeds."], ["simply put", "____, practice makes you better."], ["simply put", "____, reading helps you learn."], ["simply put", "____, Maya loves to sing."], ["simply put", "____, Leo is strong and brave."], ["simply put", "____, kindness makes friends."]]}, {"key": "sequence", "name": "Sequence / Order", "emoji": "🔢", "purpose": "shows the order of events", "hint": "shows the order — what happens next", "conjunctions": ["first", "firstly", "second", "secondly", "next", "then", "afterward", "subsequently", "meanwhile", "finally", "lastly", "eventually"], "items": [["first", "____, wash your hands. Then sit down to eat."], ["first", "____, Sankalp practiced piano. Next, he did homework."], ["first", "____, mix the flour. Then add water."], ["first", "____, put on skates. Then step onto the ice."], ["first", "____, read the question. Then write the answer."], ["first", "____, warm up. Then start wrestling."], ["firstly", "____, Sankalp finished homework. Secondly, he practiced piano."], ["firstly", "____, we packed bags. Secondly, we left for the trip."], ["firstly", "____, Maya sang. Secondly, she danced."], ["firstly", "____, Leo stretched. Secondly, he ran."], ["second", "First, Sankalp read the story. ____, he answered questions."], ["second", "First, wash vegetables. ____, chop them carefully."], ["second", "First, Maya practiced singing. ____, she performed."], ["second", "First, Leo warmed up. ____, he wrestled."], ["second", "First, plant seeds. ____, water them daily."], ["secondly", "Firstly, Sankalp did homework. ____, he practiced piano."], ["secondly", "Firstly, we packed. ____, we traveled."], ["secondly", "Firstly, Maya sang. ____, she danced."], ["secondly", "Firstly, Leo stretched. ____, he exercised."], ["next", "Sankalp finished homework. ____, he practiced piano."], ["next", "Maya sang a song. ____, she played piano."], ["next", "Leo warmed up. ____, he wrestled his friend."], ["next", "Aisha read a chapter. ____, she drew a picture."], ["next", "We ate lunch. ____, we played outside."], ["next", "Sankalp tied his skates. ____, he stepped on the ice."], ["then", "Sankalp practiced piano, ____ he sang a song."], ["then", "Maya finished reading, ____ she wrote a summary."], ["then", "Leo stretched, ____ he ran laps."], ["then", "Aisha packed her bag, ____ she left for school."], ["then", "We visited the beach, ____ we ate ice cream."], ["then", "Sankalp did homework, ____ he played outside."], ["afterward", "Sankalp performed on stage. ____, everyone clapped."], ["afterward", "Maya finished the race. ____, she drank water."], ["afterward", "Leo wrestled hard. ____, he rested."], ["afterward", "Aisha baked cookies. ____, she shared them."], ["subsequently", "Sankalp joined School of Rock. ____, he performed live."], ["subsequently", "Maya learned piano. ____, she joined the choir."], ["subsequently", "Leo trained daily. ____, he won matches."], ["meanwhile", "Sankalp practiced piano. ____, Maya sang next door."], ["meanwhile", "Sankalp did homework. ____, Papa cooked dinner."], ["meanwhile", "Leo wrestled at the gym. ____, Aisha skated at the rink."], ["finally", "Sankalp practiced for weeks. ____, he mastered the song."], ["finally", "Maya waited patiently. ____, her turn came."], ["finally", "Leo trained hard. ____, he won the match."], ["finally", "Aisha read the long book. ____, she finished it."], ["finally", "We traveled all day. ____, we reached Grandma's house."], ["lastly", "First, Sankalp did homework. ____, he read before bed."], ["lastly", "Maya sang, danced, and ____ took a bow."], ["eventually", "Sankalp kept practicing and ____ played perfectly."], ["eventually", "Leo tried many times and ____ solved it."]]}, {"key": "emphasis", "name": "Emphasis", "emoji": "💪", "purpose": "makes the idea stronger", "hint": "makes the idea stronger", "conjunctions": ["indeed", "in fact", "certainly", "especially", "particularly", "above all", "most importantly", "undoubtedly"], "items": [["indeed", "Sankalp is hardworking. ____, he practices daily."], ["indeed", "Maya sings beautifully. ____, she won the contest."], ["indeed", "Leo is strong. ____, he wins wrestling matches."], ["indeed", "Aisha is kind. ____, she helps everyone."], ["indeed", "Reading is powerful. ____, it builds vocabulary."], ["indeed", "Sankalp loves music. ____, he joined a band."], ["indeed", "Maya is brave. ____, she sang on stage."], ["in fact", "Sankalp plays piano well. ____, he performed on stage."], ["in fact", "Maya loves reading. ____, she finished three books this month."], ["in fact", "Leo is athletic. ____, he wrestles, skates, and swims."], ["in fact", "Aisha is artistic. ____, she won an art prize."], ["in fact", "Sankalp is musical. ____, he sings and plays trumpet."], ["in fact", "Maya is helpful. ____, she tutors classmates."], ["in fact", "Leo is fast. ____, he won the race."], ["in fact", "Aisha is curious. ____, she asks questions in every class."], ["certainly", "Sankalp will ____ succeed with practice."], ["certainly", "Maya ____ sings beautifully."], ["certainly", "Leo ____ trains hard."], ["certainly", "Aisha ____ loves reading."], ["certainly", "Sankalp ____ enjoys wrestling."], ["certainly", "Maya ____ deserves the prize."], ["certainly", "Leo ____ is a good friend."], ["especially", "Sankalp loves music, ____ playing piano.", "particularly"], ["especially", "Maya enjoys reading, ____ mysteries.", "particularly"], ["especially", "Leo likes sports, ____ wrestling on Mondays.", "particularly"], ["especially", "Aisha loves animals, ____ puppies.", "particularly"], ["especially", "Sankalp practices hard, ____ before performances.", "particularly"], ["especially", "Maya helps everyone, ____ younger students.", "particularly"], ["particularly", "Sankalp enjoys instruments, ____ piano.", "especially"], ["particularly", "Maya loves fruits, ____ mangoes.", "especially"], ["particularly", "Leo likes winter sports, ____ ice skating.", "especially"], ["particularly", "Aisha enjoys science, ____ astronomy.", "especially"], ["particularly", "Sankalp loves singing, ____ rock songs.", "especially"], ["above all", "____, Sankalp never gives up."], ["above all", "Maya is kind, helpful, and ____, honest."], ["above all", "Leo trains hard and ____, believes in himself."], ["above all", "Aisha reads, draws, and ____, loves learning."], ["above all", "____, be kind to others."], ["above all", "Sankalp loves music; ____, he loves performing."], ["most importantly", "Sankalp practices daily. ____, he enjoys it."], ["most importantly", "Maya studies hard. ____, she believes in herself."], ["most importantly", "Leo trains weekly. ____, he stays safe."], ["most importantly", "Aisha reads daily. ____, she loves stories."], ["most importantly", "____, wash hands before eating."], ["most importantly", "Sankalp helps friends. ____, he is kind."], ["undoubtedly", "Sankalp is ____ a talented musician."], ["undoubtedly", "Maya is ____ a wonderful singer."], ["undoubtedly", "Leo is ____ strong and brave."], ["undoubtedly", "Aisha is ____ a creative artist."], ["undoubtedly", "Reading is ____ helpful for learning."]]}, {"key": "conclusion", "name": "Conclusion / Summary", "emoji": "🏁", "purpose": "wraps up the main idea", "hint": "wraps up the main idea at the end", "conjunctions": ["in conclusion", "to conclude", "in summary", "to summarize", "overall", "in short", "in brief", "all in all", "finally"], "items": [["in conclusion", "____, recycling helps our planet."], ["in conclusion", "____, Sankalp's hard work paid off."], ["in conclusion", "____, reading builds strong vocabulary."], ["in conclusion", "____, exercise keeps us healthy."], ["in conclusion", "____, Maya's singing inspired everyone."], ["in conclusion", "____, teamwork wins games."], ["in conclusion", "____, kindness matters most."], ["to conclude", "____, practice makes perfect."], ["to conclude", "____, Sankalp learned many words."], ["to conclude", "____, Leo became stronger through training."], ["to conclude", "____, Aisha loves science."], ["to conclude", "____, Maya performed beautifully."], ["in summary", "____, Sankalp practiced and succeeded."], ["in summary", "____, reading helps learning."], ["in summary", "____, Maya sang and inspired us."], ["in summary", "____, Leo trained and won."], ["in summary", "____, Aisha explored and discovered."], ["in summary", "____, teamwork achieved victory."], ["in summary", "____, kindness built friendship."], ["to summarize", "____, Sankalp worked hard all year."], ["to summarize", "____, Maya improved through practice."], ["to summarize", "____, Leo grew stronger daily."], ["to summarize", "____, Aisha learned about space."], ["to summarize", "____, reading enriches minds."], ["overall", "____, Sankalp had a great year."], ["overall", "____, Maya performed wonderfully."], ["overall", "____, Leo improved a lot."], ["overall", "____, Aisha enjoyed science class."], ["overall", "____, the trip was fantastic."], ["overall", "____, Sankalp loves music."], ["overall", "____, teamwork succeeded."], ["in short", "____, Sankalp never gave up."], ["in short", "____, practice brings success."], ["in short", "____, Maya loves singing."], ["in short", "____, Leo is determined."], ["in short", "____, Aisha is curious."], ["in short", "____, reading is powerful."], ["in brief", "____, Sankalp mastered piano songs."], ["in brief", "____, Maya won the contest."], ["in brief", "____, Leo won wrestling matches."], ["in brief", "____, Aisha completed her project."], ["in brief", "____, kindness wins hearts."], ["all in all", "____, Sankalp had an amazing day."], ["all in all", "____, Maya's performance was superb."], ["all in all", "____, Leo's training paid off."], ["all in all", "____, Aisha loved the museum."], ["finally", "____, Sankalp thanked his teachers."], ["finally", "____, Maya took a bow."], ["finally", "____, Leo celebrated his victory."], ["finally", "____, Aisha shared her discovery."]]}, {"key": "relative", "name": "Relative Words", "emoji": "🧲", "purpose": "connects extra information about a person or thing", "hint": "connects extra information about a person or thing", "conjunctions": ["who", "whom", "whose", "which", "that", "whoever", "whomever", "whichever", "whatever", "where", "when", "why"], "items": [["who", "Sankalp is a boy ____ loves music."], ["who", "Maya is the singer ____ won the contest."], ["who", "Leo met a wrestler ____ inspired him."], ["who", "Aisha knows a teacher ____ helps everyone."], ["who", "Papa is the person ____ cooks dal."], ["who", "Ms. Wong is the teacher ____ guides Sankalp."], ["who", "Maya thanked the friend ____ helped her."], ["whom", "Sankalp met the singer ____ he admires."], ["whom", "Maya is the student ____ the teacher praised."], ["whom", "Leo is the friend ____ Aisha trusts."], ["whom", "The artist ____ we met painted murals."], ["whose", "Sankalp is the boy ____ piano playing amazes us."], ["whose", "Maya is the singer ____ voice is sweet."], ["whose", "Leo is the wrestler ____ strength grows daily."], ["whose", "Aisha is the artist ____ drawings are colorful."], ["whose", "Papa is the cook ____ dal tastes delicious."], ["which", "Sankalp read a book ____ taught new words."], ["which", "Maya sang a song ____ everyone loved."], ["which", "Leo joined a team ____ practices weekly."], ["which", "Aisha visited a museum ____ displays dinosaurs."], ["which", "Sankalp plays piano, ____ he practices daily."], ["which", "Maya found a shell ____ sparkled in sunlight."], ["that", "Sankalp read the book ____ Papa gave him."], ["that", "Maya sang the song ____ she practiced."], ["that", "Leo solved the puzzle ____ Aisha created."], ["that", "Aisha drew the picture ____ won a prize."], ["that", "Sankalp loves the stage ____ he performs on."], ["that", "Maya visited the park ____ has tall trees."], ["whoever", "____ practices daily will improve."], ["whoever", "Sankalp helps ____ needs help."], ["whoever", "____ sings first will lead the choir."], ["whoever", "Maya welcomes ____ joins the club."], ["whomever", "Sankalp helps ____ he meets."], ["whomever", "Maya teaches ____ she can."], ["whomever", "Leo respects ____ he wrestles."], ["whichever", "Sankalp may choose ____ instrument he likes."], ["whichever", "Maya can read ____ book she wants."], ["whichever", "Leo will join ____ team needs him."], ["whichever", "Aisha picks ____ color she loves."], ["whatever", "Sankalp practices ____ song his teacher assigns."], ["whatever", "Maya reads ____ book interests her."], ["whatever", "Leo tries ____ sport he enjoys."], ["whatever", "Aisha draws ____ she imagines."], ["where", "Sankalp remembers the park ____ he played."], ["where", "Maya knows the stage ____ she sang."], ["where", "Leo found the gym ____ he wrestles."], ["when", "Sankalp remembers the day ____ he joined School of Rock."], ["when", "Maya recalls the moment ____ she won."], ["why", "Sankalp explained the reason ____ he practices daily."], ["why", "Maya shared ____ she loves singing."]]}, {"key": "paired", "name": "Paired Conjunctions", "emoji": "👯", "purpose": "works as a pair to connect ideas", "hint": "works as a pair — both parts go together", "conjunctions": ["both … and", "either … or", "neither … nor", "not only … but also", "whether … or", "no sooner … than", "hardly … when", "the more … the more"], "items": [["both … and", "Sankalp plays ____ piano ____ trumpet."], ["both … and", "Maya loves ____ singing ____ dancing."], ["both … and", "Leo enjoys ____ wrestling ____ ice skating."], ["both … and", "Aisha reads ____ stories ____ poems."], ["both … and", "Sankalp likes ____ math ____ science."], ["both … and", "Maya speaks ____ English ____ Hindi."], ["both … and", "Leo packed ____ water ____ snacks."], ["both … and", "Aisha draws ____ animals ____ flowers."], ["either … or", "Sankalp can ____ play piano ____ sing."], ["either … or", "Maya will ____ read ____ draw."], ["either … or", "Leo wants ____ apples ____ grapes."], ["either … or", "Aisha can ____ skate ____ swim."], ["either … or", "Sankalp will ____ practice wrestling ____ visit the park."], ["either … or", "Maya may ____ join choir ____ art club."], ["either … or", "Leo can ____ walk ____ ride his bike."], ["neither … nor", "Sankalp wants ____ spinach ____ bitter gourd for dinner."], ["neither … nor", "Maya brought ____ a pencil ____ an eraser."], ["neither … nor", "Leo saw ____ lions ____ tigers."], ["neither … nor", "Aisha speaks ____ French ____ Spanish."], ["neither … nor", "Sankalp packed ____ his book ____ his notebook."], ["neither … nor", "Maya wanted ____ tea ____ juice."], ["neither … nor", "Leo could ____ sing ____ dance with a sore throat."], ["not only … but also", "Sankalp ____ sings ____ plays piano."], ["not only … but also", "Maya ____ reads ____ writes stories."], ["not only … but also", "Leo ____ wrestles ____ skates."], ["not only … but also", "Aisha ____ draws ____ paints."], ["not only … but also", "Sankalp ____ studies hard ____ helps friends."], ["not only … but also", "Maya ____ sings beautifully ____ dances gracefully."], ["not only … but also", "Leo ____ trains daily ____ eats healthy food."], ["whether … or", "Sankalp is unsure ____ to practice piano ____ trumpet first."], ["whether … or", "Maya asked ____ Sankalp wanted tea ____ juice."], ["whether … or", "Leo wondered ____ to try soccer ____ wrestling this year."], ["whether … or", "Aisha asked ____ Sankalp liked math ____ science."], ["whether … or", "Papa asked ____ we preferred the beach ____ the mountains for vacation."], ["whether … or", "Maya cannot choose ____ to read ____ draw."], ["no sooner … than", "____ had Sankalp finished homework ____ he went outside."], ["no sooner … than", "____ had Maya sung ____ everyone clapped."], ["no sooner … than", "____ had Leo won ____ his friends cheered."], ["no sooner … than", "____ had Aisha arrived ____ the class started."], ["no sooner … than", "____ had Sankalp stepped on the ice ____ he glided smoothly."], ["hardly … when", "____ had Sankalp sat down ____ the bell rang."], ["hardly … when", "____ had Maya started singing ____ the audience smiled."], ["hardly … when", "____ had Leo begun wrestling ____ the whistle blew."], ["hardly … when", "____ had Aisha opened the book ____ she smiled."], ["hardly … when", "____ had Sankalp reached school ____ classes began."], ["the more … the more", "____ Sankalp practices piano, ____ confident he feels."], ["the more … the more", "____ Maya sings, ____ beautiful her voice becomes."], ["the more … the more", "____ Leo trains, ____ strength he gains."], ["the more … the more", "____ Aisha reads, ____ words she learns."], ["the more … the more", "____ Sankalp studies vocabulary, ____ words he masters."]]}];
+// ---------- Progress (this browser only) ----------
+var STORE_KEY = "sankalp-word-quest-backup-v1";
+function freshProgress() {
+  return { points: 0, streak: 0, bestStreak: 0, muted: false,
+           words: {}, setsDone: {}, conj: {}, roundsPlayed: 0 };
+}
+var P = freshProgress();
+try {
+  var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+  if (saved && typeof saved === "object") P = Object.assign(freshProgress(), saved);
+} catch (e) { /* private mode etc. — play without saving */ }
+function save() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(P)); } catch (e) {}
+  renderStats();
+}
+function wordState(serial) {
+  if (!P.words[serial]) P.words[serial] = { rounds: 0, correct: 0, tricky: false };
+  return P.words[serial];
+}
+function isMastered(serial) { return (P.words[serial] || {}).rounds >= 2; }
+function masteredCount() { return WORDS.filter(function (w) { return isMastered(w.serial); }).length; }
+function conjCorrectCount() {
+  return Object.keys(P.conj).filter(function (k) { return P.conj[k].correct; }).length;
+}
+function catProgress(cat) {
+  var n = 0;
+  cat.items.forEach(function (_, i) {
+    var s = P.conj[cat.key + "-" + i];
+    if (s && s.correct) n++;
+  });
+  return n;
+}
+
+// ---------- Helpers ----------
+function $(sel) { return document.querySelector(sel); }
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function shuffle(a) {
+  a = a.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function normalize(s) {
+  return String(s).trim().toLowerCase().replace(/[.!?,;:'"]/g, "").replace(/\s+/g, " ");
+}
+function normalizeConj(s) {
+  return String(s).trim().toLowerCase().replace(/…/g, " ")
+    .replace(/[.!?,;:'"]/g, "").replace(/\s+/g, " ");
+}
+function editDistance(a, b) {
+  var dp = [], i, j;
+  for (i = 0; i <= a.length; i++) { dp.push([i]); for (j = 1; j <= b.length; j++) dp[i].push(0); }
+  for (j = 0; j <= b.length; j++) dp[0][j] = j;
+  for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) {
+    dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1,
+      dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  }
+  return dp[a.length][b.length];
+}
+function escapeRegExp(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+/** Blank the word (or a simple inflected form) in its example sentence. */
+function blankExample(word) {
+  var base = word.word.trim();
+  if (base.indexOf("/") >= 0) return null;
+  var accepted = [base.toLowerCase()];
+  var pattern = new RegExp("\\b" + escapeRegExp(base) + "(s|es|ed|ing|d)?\\b", "i");
+  var m = word.example.match(pattern);
+  if (!m) return null;
+  if (accepted.indexOf(m[0].toLowerCase()) < 0) accepted.push(m[0].toLowerCase());
+  return {
+    blanked: word.example.slice(0, m.index) + "________" + word.example.slice(m.index + m[0].length),
+    accepted: accepted
+  };
+}
+function filledSentence(item) {
+  var parts = item[0].split(" … "), i = 0;
+  var filled = item[1].replace(/____/g, function () { return parts[i++] || item[0]; });
+  return cap(filled);
+}
+function speak(text) {
+  try {
+    if (!window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.rate = 0.92;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+// ---------- Sound (WebAudio, no files) ----------
+var audioCtx = null;
+function tone(freq, start, dur) {
+  if (P.muted) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    var t = audioCtx.currentTime + start;
+    var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+    osc.type = "triangle"; osc.frequency.setValueAtTime(freq, t);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(0.18, t + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  } catch (e) {}
+}
+function playCorrect() { [523.25, 659.25, 783.99, 1046.5].forEach(function (f, i) { tone(f, i * 0.09, 0.35); }); }
+function playGentle() { tone(392, 0, 0.25); tone(329.63, 0.14, 0.3); }
+
+// ---------- Confetti + stars ----------
+function celebrate() {
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var colors = ["#f59e0b", "#fb7185", "#22b8dd", "#4ade80", "#a78bfa", "#facc15"];
+  for (var i = 0; i < 42; i++) {
+    var d = document.createElement("div");
+    d.className = "confetti-piece";
+    var size = 7 + Math.random() * 8;
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.width = size + "px"; d.style.height = size * 0.55 + "px";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = 1.5 + Math.random() * 1.3 + "s";
+    d.style.animationDelay = Math.random() * 0.25 + "s";
+    document.body.appendChild(d);
+    (function (el) { setTimeout(function () { el.remove(); }, 3400); })(d);
+  }
+  ["⭐", "🌟", "✨"].forEach(function (s, i) {
+    var el = document.createElement("div");
+    el.className = "star-burst"; el.textContent = s;
+    el.style.left = 32 + i * 16 + "vw"; el.style.top = "38vh";
+    document.body.appendChild(el);
+    setTimeout(function () { el.remove(); }, 1300);
+  });
+}
+
+// ---------- Word sets ----------
+var SETS = [{ key: "starter", label: "Starter (words 1–3)", words: WORDS.slice(0, 3) }];
+for (var s = 0; 3 + s * 8 < WORDS.length; s++) {
+  var slice = WORDS.slice(3 + s * 8, 3 + (s + 1) * 8);
+  SETS.push({
+    key: "set" + (s + 1),
+    label: "Set " + (s + 1) + " (words " + slice[0].serial + "–" + slice[slice.length - 1].serial + ")",
+    words: slice
+  });
+}
+function setByKey(key) { return SETS.filter(function (x) { return x.key === key; })[0] || SETS[0]; }
+function nextSetKey() {
+  for (var i = 0; i < SETS.length; i++) if (!P.setsDone[SETS[i].key]) return SETS[i].key;
+  return SETS[SETS.length - 1].key;
+}
+
+// ---------- Stats bar ----------
+function renderStats() {
+  $("#statsbar").innerHTML =
+    '<span class="stat">⭐ ' + P.points + " points</span>" +
+    '<span class="stat">🔥 streak ' + P.streak + "</span>" +
+    '<span class="stat">🏅 ' + masteredCount() + " / " + WORDS.length + " words mastered</span>" +
+    '<span class="stat">✍️ ' + conjCorrectCount() + " / 900 conjunctions</span>" +
+    '<button class="icon-btn" id="mute-btn" aria-label="' + (P.muted ? "Turn sound on" : "Turn sound off") + '">' +
+    (P.muted ? "🔇" : "🔊") + "</button>";
+  $("#mute-btn").onclick = function () { P.muted = !P.muted; save(); };
+}
+function progressBar(done, total) {
+  var pct = total ? Math.round(100 * done / total) : 0;
+  return '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>';
+}
+
+// ---------- Home ----------
+function showHome() {
+  var setsDone = SETS.filter(function (x) { return P.setsDone[x.key]; }).length;
+  $("#app").innerHTML =
+    "<h1>🎮 Sankalp's Word Quest</h1>" +
+    '<p class="subtitle">Read a little, play a little, earn stars! No timers — take your time.</p>' +
+    '<div class="quest-grid">' +
+      '<section class="quest-card"><div class="big-emoji">📚</div><h2>Word Quest</h2>' +
+      "<p>" + WORDS.length + " vocabulary words in " + SETS.length + " sets. Flashcards first, then pick the meaning or fill the blank!</p>" +
+      progressBar(masteredCount(), WORDS.length) +
+      '<div class="progress-label">' + masteredCount() + " words mastered · " + setsDone + " of " + SETS.length + " sets finished</div>" +
+      '<div class="btn-row"><button class="btn secondary" id="home-word-practice">📖 Read &amp; Practice</button>' +
+      '<button class="btn" id="home-word-play">▶️ Play Game</button></div></section>' +
+      '<section class="quest-card"><div class="big-emoji">✍️</div><h2>Conjunction Quest</h2>' +
+      "<p>900 fill-in-the-blank sentences in 18 groups — <i>because, although, however, either…or</i> and friends!</p>" +
+      progressBar(conjCorrectCount(), 900) +
+      '<div class="progress-label">' + conjCorrectCount() + " of 900 sentences answered correctly</div>" +
+      '<div class="btn-row"><button class="btn secondary" id="home-conj-practice">📖 Read &amp; Practice</button>' +
+      '<button class="btn violet" id="home-conj-play">▶️ Play Game</button></div></section>' +
+    "</div>" +
+    '<div class="reset-zone"><button id="reset-btn">Start over (clear points &amp; progress in this browser)</button></div>';
+  $("#home-word-practice").onclick = function () { showWordPractice(nextSetKey(), 0); };
+  $("#home-word-play").onclick = function () { showWordSetup(); };
+  $("#home-conj-practice").onclick = function () { showConjHome("practice"); };
+  $("#home-conj-play").onclick = function () { showConjHome("play"); };
+  var resetBtn = $("#reset-btn"), armed = false;
+  resetBtn.onclick = function () {
+    if (!armed) { armed = true; resetBtn.textContent = "Are you sure? Tap again to clear everything here."; return; }
+    P = freshProgress(); save(); showHome();
+  };
+  window.scrollTo(0, 0);
+}
+
+
+// ---------- Word Quest: Read & Practice ----------
+function showWordPractice(setKey, index, searchTerm) {
+  var set = setByKey(setKey);
+  index = Math.max(0, Math.min(index, set.words.length - 1));
+  var word = set.words[index];
+  var options = SETS.map(function (x) {
+    return '<option value="' + x.key + '"' + (x.key === setKey ? " selected" : "") + ">" +
+      esc(x.label) + (P.setsDone[x.key] ? " ✓" : "") + "</option>";
+  }).join("");
+  var chips = set.words.map(function (w, i) {
+    return '<button class="chip' + (i === index ? " current" : "") + '" data-chip="' + i + '">' +
+      esc(w.word) + (isMastered(w.serial) ? ' <span class="star">★</span>' : "") + "</button>";
+  }).join("");
+  $("#app").innerHTML =
+    '<section class="panel"><div class="top-row">' +
+    '<button class="back-btn" id="back">← Home</button><h2>📖 Read &amp; Practice</h2></div>' +
+    '<label class="field" for="set-select">Choose a set</label>' +
+    '<select id="set-select">' + options + "</select>" +
+    '<button class="flashcard" id="flashcard" aria-label="Flashcard. Tap to flip.">' +
+      '<span class="serial">WORD ' + word.serial + " OF " + WORDS.length +
+      (isMastered(word.serial) ? " · ★ MASTERED" : "") + "</span>" +
+      '<span class="word">' + esc(word.word) + "</span>" +
+      '<span class="tap-hint">👆 Tap the card to see the meaning</span>' +
+    "</button>" +
+    '<div class="card-nav">' +
+      '<button class="btn secondary" id="prev"' + (index === 0 ? " disabled" : "") + ">⬅ Prev</button>" +
+      '<span class="count">' + (index + 1) + " / " + set.words.length + "</span>" +
+      '<button class="btn secondary" id="speak">🔊 Hear it</button>' +
+      '<button class="btn secondary" id="next"' + (index === set.words.length - 1 ? " disabled" : "") + ">Next ➡</button>" +
+    "</div>" +
+    '<div class="chip-list">' + chips + "</div>" +
+    '<label class="field" for="word-search">🔍 Search all ' + WORDS.length + " words</label>" +
+    '<input type="search" id="word-search" placeholder="Type a word, like climate…" value="' + esc(searchTerm || "") + '">' +
+    '<div class="search-results" id="search-results"></div>' +
+    '<div class="btn-row"><button class="btn amber" id="play-this-set">🎮 Now Play This Set</button></div>' +
+    "</section>";
+  $("#back").onclick = showHome;
+  $("#set-select").onchange = function (e) { showWordPractice(e.target.value, 0); };
+  var flipped = false;
+  $("#flashcard").onclick = function () {
+    flipped = !flipped;
+    this.innerHTML = flipped
+      ? '<span class="serial">WORD ' + word.serial + " · " + esc(word.word.toUpperCase()) + "</span>" +
+        '<span class="definition">' + esc(word.definition) + "</span>" +
+        '<span class="example">“' + esc(word.example) + "”</span>" +
+        '<span class="tap-hint">👆 Tap to flip back</span>'
+      : '<span class="serial">WORD ' + word.serial + " OF " + WORDS.length + "</span>" +
+        '<span class="word">' + esc(word.word) + "</span>" +
+        '<span class="tap-hint">👆 Tap the card to see the meaning</span>';
+  };
+  $("#prev").onclick = function () { showWordPractice(setKey, index - 1); };
+  $("#next").onclick = function () { showWordPractice(setKey, index + 1); };
+  $("#speak").onclick = function () { speak(word.word + ". " + word.definition + " " + word.example); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-chip]"), function (chip) {
+    chip.onclick = function () { showWordPractice(setKey, Number(chip.getAttribute("data-chip"))); };
+  });
+  $("#play-this-set").onclick = function () { startWordRound(setKey, "mix"); };
+  var search = $("#word-search");
+  function runSearch() {
+    var q = normalize(search.value);
+    var box = $("#search-results");
+    if (!q) { box.innerHTML = ""; return; }
+    var hits = WORDS.filter(function (w) {
+      return normalize(w.word).indexOf(q) >= 0 || normalize(w.definition).indexOf(q) >= 0;
+    }).slice(0, 12);
+    box.innerHTML = hits.length
+      ? hits.map(function (w) {
+          return '<button class="search-hit" data-serial="' + w.serial + '"><b>' + esc(w.word) + "</b> — " +
+            esc(w.definition) + (isMastered(w.serial) ? " ★" : "") + "</button>";
+        }).join("")
+      : '<p class="q-hint">No words found for “' + esc(search.value) + "”. Try another spelling.</p>";
+    Array.prototype.forEach.call(box.querySelectorAll("[data-serial]"), function (hit) {
+      hit.onclick = function () {
+        var serial = Number(hit.getAttribute("data-serial"));
+        for (var i = 0; i < SETS.length; i++) {
+          var idx = SETS[i].words.map(function (w) { return w.serial; }).indexOf(serial);
+          if (idx >= 0) { showWordPractice(SETS[i].key, idx); window.scrollTo(0, 0); return; }
+        }
+      };
+    });
+  }
+  search.oninput = runSearch;
+  if (searchTerm) runSearch();
+}
+
+// ---------- Word Quest: play setup ----------
+var wordMode = "mix";
+function showWordSetup() {
+  var tricky = WORDS.filter(function (w) { return (P.words[w.serial] || {}).tricky; });
+  var options = SETS.map(function (x) {
+    return '<option value="' + x.key + '"' + (x.key === nextSetKey() ? " selected" : "") + ">" +
+      esc(x.label) + (P.setsDone[x.key] ? " ✓ finished" : "") + "</option>";
+  }).join("") +
+    '<option value="random">🎲 Random Mix (10 words)</option>' +
+    (tricky.length ? '<option value="tricky">💪 Tricky Words (' + tricky.length + " to review)</option>" : "");
+  function modeBtn(key, label) {
+    return '<button data-mode="' + key + '" aria-pressed="' + (wordMode === key) + '">' + label + "</button>";
+  }
+  $("#app").innerHTML =
+    '<section class="panel"><div class="top-row">' +
+    '<button class="back-btn" id="back">← Home</button><h2>🎮 Word Quest — Play</h2></div>' +
+    '<label class="field">How do you want to play?</label>' +
+    '<div class="segmented">' + modeBtn("mc", "👆 Pick the Answer") +
+    modeBtn("fill", "✏️ Fill the Blank") + modeBtn("mix", "🌈 Mix It Up") + "</div>" +
+    '<label class="field" for="play-set">Which words?</label>' +
+    '<select id="play-set">' + options + "</select>" +
+    '<p class="q-hint">+10 points for a first-try answer, +5 after a hint. Wrong answers never take points away!</p>' +
+    '<div class="btn-row"><button class="btn secondary" id="practice-first">📖 Practice first</button>' +
+    '<button class="btn amber" id="start">▶️ Start Round</button></div></section>';
+  $("#back").onclick = showHome;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-mode]"), function (b) {
+    b.onclick = function () { wordMode = b.getAttribute("data-mode"); showWordSetup(); };
+  });
+  $("#practice-first").onclick = function () {
+    var v = $("#play-set").value;
+    showWordPractice(v === "random" || v === "tricky" ? nextSetKey() : v, 0);
+  };
+  $("#start").onclick = function () { startWordRound($("#play-set").value, wordMode); };
+}
+
+function buildWordQuestions(words, mode) {
+  return shuffle(words).map(function (word) {
+    var kind = mode;
+    if (kind === "mix") kind = Math.random() < 0.5 ? "mc" : "fill";
+    var blank = blankExample(word);
+    if (kind === "fill" && !blank) kind = "mc";
+    if (kind === "fill") {
+      return { word: word, kind: "fill", blanked: blank.blanked, accepted: blank.accepted };
+    }
+    var distractors = shuffle(WORDS.filter(function (w) { return w.serial !== word.serial; })).slice(0, 3);
+    return {
+      word: word, kind: "mc",
+      direction: Math.random() < 0.5 ? "word-to-meaning" : "meaning-to-word",
+      choices: shuffle([word].concat(distractors))
+    };
+  });
+}
+
+function startWordRound(sourceKey, mode) {
+  var words;
+  if (sourceKey === "random") words = shuffle(WORDS).slice(0, 10);
+  else if (sourceKey === "tricky") {
+    words = WORDS.filter(function (w) { return (P.words[w.serial] || {}).tricky; }).slice(0, 10);
+    if (!words.length) { showWordSetup(); return; }
+  } else words = setByKey(sourceKey).words;
+  P.roundsPlayed++;
+  runQuiz({
+    title: "🎮 Word Quest",
+    questions: buildWordQuestions(words, mode),
+    renderQuestion: renderWordQuestion,
+    onRoundEnd: function (stats) {
+      if (sourceKey !== "random" && sourceKey !== "tricky") P.setsDone[sourceKey] = true;
+      save();
+      showResults(stats, "Word Quest", function () { startWordRound(sourceKey, mode); },
+        function () { showWordPractice(sourceKey === "random" || sourceKey === "tricky" ? nextSetKey() : sourceKey, 0); });
+    }
+  });
+}
+
+function renderWordQuestion(q, ctx) {
+  var word = q.word;
+  if (q.kind === "fill") {
+    return {
+      html: '<p class="question">' + esc(q.blanked).replace("________", '<span class="blank">________</span>') + "</p>" +
+        '<p class="q-hint">💡 Meaning hint: ' + esc(word.definition) + "</p>" +
+        '<div class="type-row"><input type="text" id="typed" placeholder="Type the missing word…" autocomplete="off" autocapitalize="off">' +
+        '<button class="btn amber" id="check-typed">Check ✓</button></div>',
+      wire: function (answer) {
+        var input = $("#typed");
+        input.focus();
+        function submit() { if (normalize(input.value)) answer(input.value); }
+        $("#check-typed").onclick = submit;
+        input.onkeydown = function (e) { if (e.key === "Enter") submit(); };
+      },
+      check: function (guess) {
+        var g = normalize(guess);
+        if (q.accepted.some(function (a) { return normalize(a) === g; })) return true;
+        return q.accepted.some(function (a) {
+          return g.length >= 4 && editDistance(g, normalize(a)) <= (a.indexOf(" ") >= 0 ? 2 : 1);
+        });
+      },
+      hint: "It starts with the letter “" + word.word.trim().charAt(0).toUpperCase() + "”. You can do it!",
+      reveal: "The word is <b>" + esc(word.word) + "</b>.",
+      why: "<b>" + esc(word.word) + "</b> — " + esc(word.definition) + "<br>“" + esc(word.example) + "”",
+      onCorrect: function (attempts) {
+        var st = wordState(word.serial); st.rounds++; st.correct++; st.tricky = attempts > 1;
+      },
+      onMiss: function () { wordState(word.serial).tricky = true; }
+    };
+  }
+  var prompt = q.direction === "word-to-meaning"
+    ? 'What does <span class="blank">' + esc(word.word) + "</span> mean?"
+    : "Which word means this?<br>“" + esc(word.definition) + "”";
+  var labels = q.choices.map(function (c) {
+    return q.direction === "word-to-meaning" ? c.definition : c.word;
+  });
+  return {
+    html: '<p class="question">' + prompt + "</p>" +
+      '<div class="choices' + (q.direction === "meaning-to-word" ? " two-col" : "") + '">' +
+      labels.map(function (label, i) {
+        return '<button class="choice" data-choice="' + i + '">' + esc(label) + "</button>";
+      }).join("") + "</div>",
+    wire: function (answer) {
+      Array.prototype.forEach.call(document.querySelectorAll("[data-choice]"), function (b) {
+        b.onclick = function () { answer(Number(b.getAttribute("data-choice")), b); };
+      });
+    },
+    check: function (guess) { return q.choices[guess].serial === word.serial; },
+    hint: q.direction === "word-to-meaning"
+      ? "Think about this sentence: “" + esc(word.example) + "”"
+      : "The word starts with the letter “" + word.word.trim().charAt(0).toUpperCase() + "”.",
+    reveal: "The answer is <b>" + esc(word.word) + "</b>.",
+    why: "<b>" + esc(word.word) + "</b> — " + esc(word.definition) + "<br>“" + esc(word.example) + "”",
+    onCorrect: function (attempts) {
+      var st = wordState(word.serial); st.rounds++; st.correct++; st.tricky = attempts > 1;
+    },
+    onMiss: function () { wordState(word.serial).tricky = true; }
+  };
+}
+
+
+// ---------- Conjunction Quest: home / practice ----------
+function showConjHome(tab) {
+  var cards = CATS.map(function (cat) {
+    var done = catProgress(cat);
+    return '<section class="cat-card"><h3>' + cat.emoji + " " + esc(cat.name) + "</h3>" +
+      '<p class="purpose">Words that ' + esc(cat.purpose) + ".</p>" +
+      progressBar(done, cat.items.length) +
+      '<div class="progress-label">' + done + " / " + cat.items.length + " correct</div>" +
+      '<div class="btn-row"><button class="btn secondary" data-practice="' + cat.key + '">📖 Practice</button>' +
+      '<button class="btn violet" data-play="' + cat.key + '">▶️ Play</button></div></section>';
+  }).join("");
+  $("#app").innerHTML =
+    '<section class="panel"><div class="top-row">' +
+    '<button class="back-btn" id="back">← Home</button><h2>✍️ Conjunction Quest</h2></div>' +
+    "<p class=\"q-hint\">Pick a group to " + (tab === "practice" ? "read first" : "play") +
+    ", or mix all 900 sentences together. Each round is 10 sentences.</p>" +
+    '<div class="btn-row" style="justify-content:flex-start">' +
+    '<button class="btn amber" id="mix-all">🌈 Mix All — Play 10</button></div>' +
+    '<div class="cat-grid">' + cards + "</div></section>";
+  $("#back").onclick = showHome;
+  $("#mix-all").onclick = function () { startConjRound(null); };
+  Array.prototype.forEach.call(document.querySelectorAll("[data-practice]"), function (b) {
+    b.onclick = function () { showConjPractice(b.getAttribute("data-practice"), false); };
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-play]"), function (b) {
+    b.onclick = function () { startConjRound(b.getAttribute("data-play")); };
+  });
+  window.scrollTo(0, 0);
+}
+
+function showConjPractice(catKey, showAll) {
+  var cat = CATS.filter(function (c) { return c.key === catKey; })[0];
+  var items = showAll ? cat.items : cat.items.slice(0, 8);
+  var examples = items.map(function (item) {
+    var parts = item[0].split(" … "), i = 0;
+    var filled = item[1].replace(/____/g, function () {
+      return "<b>" + esc(parts[i++] || item[0]) + "</b>";
+    });
+    return "<li>" + cap(filled) + "</li>";
+  }).join("");
+  $("#app").innerHTML =
+    '<section class="panel"><div class="top-row">' +
+    '<button class="back-btn" id="back">← All groups</button><h2>' + cat.emoji + " " + esc(cat.name) + "</h2></div>" +
+    '<p class="question" style="font-size:1.2rem">These words ' + esc(cat.purpose) + ".</p>" +
+    '<div class="chip-list">' + cat.conjunctions.map(function (c) {
+      return '<span class="chip">' + esc(c) + "</span>";
+    }).join("") + "</div>" +
+    '<label class="field">Read these example sentences</label>' +
+    '<ul class="example-list">' + examples + "</ul>" +
+    '<div class="btn-row">' +
+    (showAll ? "" : '<button class="btn secondary" id="show-all">Show all 50 examples</button>') +
+    '<button class="btn violet" id="play-cat">🎮 Now Play ' + esc(cat.name) + "</button></div></section>";
+  $("#back").onclick = function () { showConjHome("practice"); };
+  var sa = $("#show-all");
+  if (sa) sa.onclick = function () { showConjPractice(catKey, true); };
+  $("#play-cat").onclick = function () { startConjRound(catKey); };
+  window.scrollTo(0, 0);
+}
+
+// Distractors come from other categories (meaning must decide), fit the same
+// blank position, and avoid near-forms of the answer — same approach as the
+// live Muse game.
+function blankPosition(sentence) {
+  if (/(^|\.\s|;\s)____/.test(sentence)) return "start";
+  if (/____[.!?]$/.test(sentence.trim())) return "end";
+  return "mid";
+}
+var CONJ_POSITIONS = {};
+CATS.forEach(function (cat) {
+  cat.items.forEach(function (item) {
+    if (!CONJ_POSITIONS[item[0]]) CONJ_POSITIONS[item[0]] = {};
+    CONJ_POSITIONS[item[0]][blankPosition(item[1])] = true;
+  });
+});
+var CONJ_AVOID = {
+  condition: ["time"], time: ["condition"],
+  examples: ["explanation", "emphasis"], explanation: ["examples"], emphasis: ["examples"],
+  sequence: ["conclusion"], conclusion: ["sequence"],
+  reason: ["purpose"], purpose: ["reason", "result"], result: ["purpose"],
+  concession: ["contrast"], contrast: ["concession"],
+  choice: ["paired"], paired: ["choice"],
+  place: ["relative"], relative: ["place", "time"],
+  addition: ["paired"], comparison: ["reason"]
+};
+function conjDistractors(cat, item) {
+  var answer = item[0];
+  var also = (item[2] || "").split("|").filter(Boolean);
+  var paired = answer.indexOf(" … ") >= 0;
+  var pos = blankPosition(item[1]);
+  var avoid = CONJ_AVOID[cat.key] || [];
+  function pool(respectAvoid, respectPos) {
+    var out = [];
+    CATS.forEach(function (other) {
+      // Paired answers (either…or…) have almost no paired forms outside their
+      // own category, so their distractors are the other pairs — the meaning
+      // of the pair still decides.
+      if (other.key === cat.key && !paired) return;
+      if (respectAvoid && avoid.indexOf(other.key) >= 0) return;
+      other.conjunctions.forEach(function (conj) {
+        if (conj === answer) return;
+        if (!paired && cat.conjunctions.indexOf(conj) >= 0) return;
+        if (also.indexOf(conj) >= 0) return;
+        if ((conj.indexOf(" … ") >= 0) !== paired) return;
+        if (answer.indexOf(conj + " ") === 0 || conj.indexOf(answer + " ") === 0) return;
+        if (respectPos && !(CONJ_POSITIONS[conj] || {})[pos]) return;
+        if (out.indexOf(conj) < 0) out.push(conj);
+      });
+    });
+    return out;
+  }
+  var tries = [[true, true], [true, false], [false, false]];
+  for (var i = 0; i < tries.length; i++) {
+    var candidates = pool(tries[i][0], tries[i][1]);
+    if (candidates.length >= 3) return shuffle(candidates).slice(0, 3);
+  }
+  return shuffle(pool(false, false)).slice(0, 3);
+}
+
+function startConjRound(catKey) {
+  var pool = [];
+  CATS.forEach(function (cat) {
+    if (catKey && cat.key !== catKey) return;
+    cat.items.forEach(function (item, i) {
+      pool.push({ cat: cat, item: item, id: cat.key + "-" + i, index: i });
+    });
+  });
+  // Unseen sentences first, then ones not yet correct, then repeats.
+  function rank(q) {
+    var s = P.conj[q.id];
+    if (!s || !s.seen) return 0;
+    return s.correct ? 2 : 1;
+  }
+  var questions = shuffle(pool).sort(function (a, b) { return rank(a) - rank(b); }).slice(0, 10);
+  P.roundsPlayed++;
+  runQuiz({
+    title: "✍️ Conjunction Quest" + (catKey ? " — " + questions[0].cat.name : " — Mix All"),
+    questions: questions,
+    renderQuestion: renderConjQuestion,
+    onRoundEnd: function (stats) {
+      save();
+      showResults(stats, "Conjunction Quest",
+        function () { startConjRound(catKey); },
+        function () { showConjHome("practice"); });
+    }
+  });
+}
+
+function renderConjQuestion(q) {
+  var cat = q.cat, item = q.item, answer = item[0];
+  var options = shuffle([answer].concat(conjDistractors(cat, item)));
+  var sentenceHtml = esc(cap(item[1])).replace(/____/g, '<span class="blank">______</span>');
+  var accepted = [answer].concat((item[2] || "").split("|").filter(Boolean)).map(normalizeConj);
+  var typing = false;
+  return {
+    html: '<span class="purpose-tag">' + cat.emoji + " " + esc(cat.name) + "</span>" +
+      '<p class="question">' + sentenceHtml + "</p>" +
+      '<p class="q-hint">Which word' + (answer.indexOf(" … ") >= 0 ? "s go" : " goes") + " in the blank" +
+      (answer.indexOf(" … ") >= 0 ? "s" : "") + "?</p>" +
+      '<div id="answer-zone"></div>' +
+      '<div class="btn-row" style="justify-content:flex-start">' +
+      '<button class="btn secondary" id="toggle-type">⌨️ Type it instead</button></div>',
+    wire: function (submit) {
+      var zone = $("#answer-zone");
+      function drawChoices() {
+        zone.innerHTML = '<div class="choices two-col">' + options.map(function (opt, i) {
+          return '<button class="choice" data-opt="' + i + '">' + esc(opt) + "</button>";
+        }).join("") + "</div>";
+        Array.prototype.forEach.call(zone.querySelectorAll("[data-opt]"), function (b) {
+          b.onclick = function () { submit(options[Number(b.getAttribute("data-opt"))], b); };
+        });
+      }
+      function drawType() {
+        zone.innerHTML = '<div class="type-row"><input type="text" id="typed" ' +
+          'placeholder="' + (answer.indexOf(" … ") >= 0 ? "Type both parts, like: either or" : "Type the missing word…") +
+          '" autocomplete="off" autocapitalize="off"><button class="btn violet" id="check-typed">Check ✓</button></div>';
+        var input = $("#typed");
+        input.focus();
+        function go() { if (normalizeConj(input.value)) submit(input.value); }
+        $("#check-typed").onclick = go;
+        input.onkeydown = function (e) { if (e.key === "Enter") go(); };
+      }
+      drawChoices();
+      $("#toggle-type").onclick = function () {
+        typing = !typing;
+        this.textContent = typing ? "👆 Pick from choices" : "⌨️ Type it instead";
+        if (typing) drawType(); else drawChoices();
+      };
+    },
+    check: function (guess) { return accepted.indexOf(normalizeConj(guess)) >= 0; },
+    hint: "This sentence needs a word that " + esc(cat.hint) + ".",
+    reveal: "The answer is <b>" + esc(answer) + "</b>.",
+    why: "“<b>" + esc(cap(answer)) + "</b>” " + esc(cat.purpose) + ".<br>“" + esc(filledSentence(item)) + "”",
+    onCorrect: function () { P.conj[q.id] = { seen: true, correct: true }; },
+    onMiss: function () {
+      var prev = P.conj[q.id] || {};
+      P.conj[q.id] = { seen: true, correct: !!prev.correct };
+    }
+  };
+}
+
+// ---------- Shared quiz engine ----------
+function runQuiz(config) {
+  var index = 0, attempts = 0, locked = false;
+  var stats = { correct: 0, firstTry: 0, earned: 0, total: config.questions.length };
+  function draw() {
+    attempts = 0; locked = false;
+    var q = config.questions[index];
+    var view = config.renderQuestion(q);
+    $("#app").innerHTML =
+      '<section class="panel"><div class="quiz-head">' +
+      '<button class="back-btn" id="quit">✕ Stop</button>' +
+      '<span class="qcount">' + esc(config.title) + " · Question " + (index + 1) + " of " + stats.total + "</span>" +
+      progressBar(index, stats.total) + "</div>" +
+      view.html +
+      '<div id="feedback-zone" aria-live="polite"></div></section>';
+    $("#quit").onclick = function () { save(); showHome(); };
+    view.wire(function (guess, buttonEl) {
+      if (locked) return;
+      attempts++;
+      var zone = $("#feedback-zone");
+      if (view.check(guess)) {
+        locked = true;
+        if (buttonEl) buttonEl.classList.add("correct");
+        disableChoices();
+        var base = attempts === 1 ? 10 : 5;
+        P.streak++;
+        if (P.streak > P.bestStreak) P.bestStreak = P.streak;
+        var bonus = P.streak >= 3 && P.streak % 3 === 0 ? 5 : 0;
+        P.points += base + bonus;
+        stats.correct++; stats.earned += base + bonus;
+        if (attempts === 1) stats.firstTry++;
+        view.onCorrect(attempts);
+        save(); playCorrect(); celebrate();
+        zone.innerHTML = '<div class="feedback good pop">🎉 ' +
+          (attempts === 1 ? "Correct — first try!" : "You got it!") +
+          ' <span class="points">+' + base + " points</span>" +
+          (bonus ? ' <span class="points">+ ' + bonus + " streak bonus 🔥</span>" : "") +
+          '<span class="why">' + view.why + "</span></div>" + nextButton();
+        wireNext();
+      } else if (attempts === 1) {
+        if (buttonEl) { buttonEl.classList.add("wrong"); buttonEl.disabled = true; }
+        P.streak = 0; save(); playGentle();
+        zone.innerHTML = '<div class="feedback try">💪 Good try! No points lost.<span class="why">💡 Hint: ' +
+          view.hint + "</span></div>";
+        var typed = $("#typed");
+        if (typed) { typed.value = ""; typed.focus(); }
+      } else {
+        locked = true;
+        if (buttonEl) buttonEl.classList.add("wrong");
+        disableChoices();
+        P.streak = 0;
+        view.onMiss();
+        save(); playGentle();
+        zone.innerHTML = '<div class="feedback try">🌱 ' + view.reveal +
+          '<span class="why">' + view.why + "</span></div>" + nextButton();
+        wireNext();
+      }
+    });
+    window.scrollTo(0, 0);
+  }
+  function disableChoices() {
+    Array.prototype.forEach.call(document.querySelectorAll(".choice"), function (b) { b.disabled = true; });
+    var t = $("#typed"); if (t) t.disabled = true;
+    var c = $("#check-typed"); if (c) c.disabled = true;
+    var tg = $("#toggle-type"); if (tg) tg.disabled = true;
+  }
+  function nextButton() {
+    return '<div class="btn-row"><button class="btn amber" id="next-q">' +
+      (index + 1 >= stats.total ? "🏁 See my results" : "Next question ➡") + "</button></div>";
+  }
+  function wireNext() {
+    var b = $("#next-q");
+    b.focus();
+    b.onclick = function () {
+      index++;
+      if (index >= stats.total) config.onRoundEnd(stats); else draw();
+    };
+  }
+  draw();
+}
+
+function showResults(stats, questName, playAgain, practice) {
+  var trophy = stats.correct === stats.total ? "🏆" : stats.correct >= stats.total * 0.7 ? "🌟" : "🌈";
+  var message = stats.correct === stats.total ? "Perfect round — amazing work, Sankalp!"
+    : stats.correct >= stats.total * 0.7 ? "Great job, Sankalp!"
+    : "Good practicing, Sankalp — every try makes you stronger!";
+  $("#app").innerHTML =
+    '<section class="panel results"><div class="trophy pop">' + trophy + "</div>" +
+    "<h2>" + message + "</h2>" +
+    "<p>" + esc(questName) + ": " + stats.correct + " of " + stats.total + " correct · " +
+    stats.firstTry + " on the first try<br>⭐ You earned " + stats.earned + " points this round · " +
+    P.points + " points total · 🔥 best streak " + P.bestStreak + "</p>" +
+    '<div class="btn-row"><button class="btn secondary" id="res-practice">📖 Read &amp; Practice</button>' +
+    '<button class="btn amber" id="res-again">▶️ Play Again</button>' +
+    '<button class="btn" id="res-home">🏠 Home</button></div></section>';
+  $("#res-again").onclick = playAgain;
+  $("#res-practice").onclick = practice;
+  $("#res-home").onclick = showHome;
+  if (stats.correct >= stats.total * 0.7) { playCorrect(); celebrate(); }
+  window.scrollTo(0, 0);
+}
+
+// ---------- Start ----------
+renderStats();
+showHome();
+
+
+</script>
+</body>
+</html>
